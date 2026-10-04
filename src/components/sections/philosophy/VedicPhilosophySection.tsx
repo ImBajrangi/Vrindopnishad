@@ -92,9 +92,12 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
           {/* Pillar 1: Vrindopnishad Path */}
           <div
             className="philosophy-card philosophy-split-bar"
+            data-pillar="scripture"
             style={
               {
                 '--card-glow': '#c3f53c',
+                '--card-accent-dark': '#c3f53c',
+                '--card-accent-light': '#15803d',
                 '--card-glow-border': 'rgba(195, 245, 60, 0.4)',
                 '--card-glow-shadow': 'rgba(195, 245, 60, 0.15)',
               } as React.CSSProperties
@@ -103,7 +106,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
             {/* Picture Container (One Side) */}
             <div className="philosophy-card-image-wrap">
               <img
-                src="/images/home-pics/img_rv04.png"
+                src="/images/home-pics/img_rv04.webp"
                 alt="Vrindopnishad Path Recitation"
                 className="philosophy-card-img"
               />
@@ -114,8 +117,8 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
             {/* Information Container (Other Side) */}
             <div className="philosophy-card-info">
               <div className="philosophy-card-header">
-                <span className="card-badge" style={{ color: '#c3f53c' }}>
-                  {lang === 'english' ? 'RECICATON HUB' : 'पाठ अनुष्ठान'}
+                <span className="card-badge pillar-badge-scripture">
+                  {lang === 'english' ? 'RECITATION HUB' : 'पाठ अनुष्ठान'}
                 </span>
                 <h3 className="philosophy-card-title">
                   {lang === 'english' ? 'Vrindopnishad Path' : 'वृंदोपनिषद पाठ'}
@@ -130,7 +133,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
 
               <div className="philosophy-card-features">
                 <span className="feature-pill">
-                  <PixelIcon name="path" color="#c3f53c" size={14} />
+                  <PixelIcon name="path" color="currentColor" size={14} />
                   {lang === 'english' ? 'Stotra Audio' : 'स्तोत्र ऑडियो'}
                 </span>
                 <span className="feature-pill">
@@ -142,8 +145,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
                 href="https://path.vrindopnishad.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pillar-cta"
-                style={{ color: '#c3f53c' }}
+                className="pillar-cta pillar-cta-scripture"
               >
                 <span>{lang === 'english' ? 'Enter Recitation Hub' : 'पाठ प्रवेश करें'}</span>
                 <span>→</span>
@@ -154,9 +156,12 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
           {/* Pillar 2: Chitra Vrinda */}
           <div
             className="philosophy-card philosophy-split-bar"
+            data-pillar="art"
             style={
               {
                 '--card-glow': '#eab308',
+                '--card-accent-dark': '#eab308',
+                '--card-accent-light': '#b45309',
                 '--card-glow-border': 'rgba(234, 179, 8, 0.4)',
                 '--card-glow-shadow': 'rgba(234, 179, 8, 0.15)',
               } as React.CSSProperties
@@ -176,7 +181,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
             {/* Information Container (Other Side) */}
             <div className="philosophy-card-info">
               <div className="philosophy-card-header">
-                <span className="card-badge" style={{ color: '#eab308' }}>
+                <span className="card-badge pillar-badge-art">
                   {lang === 'english' ? 'ART GALLERY' : 'कला दीर्घा'}
                 </span>
                 <h3 className="philosophy-card-title">
@@ -192,7 +197,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
 
               <div className="philosophy-card-features">
                 <span className="feature-pill">
-                  <PixelIcon name="art" color="#eab308" size={14} />
+                  <PixelIcon name="art" color="currentColor" size={14} />
                   {lang === 'english' ? 'HD Spiritual Art' : 'दिव्य चित्र'}
                 </span>
                 <span className="feature-pill">
@@ -204,8 +209,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
                 href="https://pic.vrindopnishad.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pillar-cta"
-                style={{ color: '#eab308' }}
+                className="pillar-cta pillar-cta-art"
               >
                 <span>{lang === 'english' ? 'Explore Art Gallery' : 'कला दीर्घा देखें'}</span>
                 <span>→</span>
@@ -216,9 +220,12 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
           {/* Pillar 3: Foody Vrinda */}
           <div
             className="philosophy-card philosophy-split-bar"
+            data-pillar="food"
             style={
               {
                 '--card-glow': '#10b981',
+                '--card-accent-dark': '#10b981',
+                '--card-accent-light': '#047857',
                 '--card-glow-border': 'rgba(16, 185, 129, 0.4)',
                 '--card-glow-shadow': 'rgba(16, 185, 129, 0.15)',
               } as React.CSSProperties
@@ -238,7 +245,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
             {/* Information Container (Other Side) */}
             <div className="philosophy-card-info">
               <div className="philosophy-card-header">
-                <span className="card-badge" style={{ color: '#10b981' }}>
+                <span className="card-badge pillar-badge-food">
                   {lang === 'english' ? 'PURE PRASADAM' : 'सात्विक आहार'}
                 </span>
                 <h3 className="philosophy-card-title">
@@ -254,7 +261,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
 
               <div className="philosophy-card-features">
                 <span className="feature-pill">
-                  <PixelIcon name="food" color="#10b981" size={14} />
+                  <PixelIcon name="food" color="currentColor" size={14} />
                   {lang === 'english' ? 'Satvic Prasadam' : 'सात्विक भोजन'}
                 </span>
                 <span className="feature-pill">
@@ -264,8 +271,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
 
               <a
                 href="#services"
-                className="pillar-cta"
-                style={{ color: '#10b981' }}
+                className="pillar-cta pillar-cta-food"
               >
                 <span>{lang === 'english' ? 'Satvic Dining Guide' : 'सात्विक प्रसादम'}</span>
                 <span>→</span>
@@ -276,9 +282,12 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
           {/* Pillar 4: Vrinda Tours */}
           <div
             className="philosophy-card philosophy-split-bar"
+            data-pillar="tours"
             style={
               {
                 '--card-glow': '#a855f7',
+                '--card-accent-dark': '#a855f7',
+                '--card-accent-light': '#6d28d9',
                 '--card-glow-border': 'rgba(168, 85, 247, 0.4)',
                 '--card-glow-shadow': 'rgba(168, 85, 247, 0.15)',
               } as React.CSSProperties
@@ -298,7 +307,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
             {/* Information Container (Other Side) */}
             <div className="philosophy-card-info">
               <div className="philosophy-card-header">
-                <span className="card-badge" style={{ color: '#a855f7' }}>
+                <span className="card-badge pillar-badge-tours">
                   {lang === 'english' ? 'PILGRIMAGE YATRA' : 'पावन यात्रा'}
                 </span>
                 <h3 className="philosophy-card-title">
@@ -314,7 +323,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
 
               <div className="philosophy-card-features">
                 <span className="feature-pill">
-                  <PixelIcon name="tours" color="#a855f7" size={14} />
+                  <PixelIcon name="tours" color="currentColor" size={14} />
                   {lang === 'english' ? 'Parikrama Routes' : 'परिक्रमा मार्ग'}
                 </span>
                 <span className="feature-pill">
@@ -326,8 +335,7 @@ export const VedicPhilosophySection: React.FC<VedicPhilosophySectionProps> = ({ 
                 href="https://to.vrindopnishad.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pillar-cta"
-                style={{ color: '#a855f7' }}
+                className="pillar-cta pillar-cta-tours"
               >
                 <span>{lang === 'english' ? 'Explore Yatra Routes' : 'पावन यात्रा देखें'}</span>
                 <span>→</span>

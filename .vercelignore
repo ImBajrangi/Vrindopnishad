@@ -1,0 +1,6 @@
+# Vercel Deployment Exclusions
+Vrindopnishad Web/class/
+graphify-out/
+.originkit/
+.agents/
+*.log

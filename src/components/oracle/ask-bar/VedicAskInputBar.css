@@ -549,3 +549,194 @@
     font-size: 0.88rem;
   }
 }
+
+/* ==========================================================================
+   Light / Bright Theme Adaptations
+   ========================================================================== */
+
+html.light .gemini-ask-bar,
+body.light-mode .gemini-ask-bar,
+:root:not(.dark) .gemini-ask-bar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .gemini-text-input,
+body.light-mode .gemini-text-input,
+:root:not(.dark) .gemini-text-input {
+  color: #0f172a !important;
+}
+
+html.light .gemini-text-input::placeholder,
+body.light-mode .gemini-text-input::placeholder,
+:root:not(.dark) .gemini-text-input::placeholder {
+  color: #64748b !important;
+}
+
+html.light .gemini-typing-placeholder,
+html.light .gemini-typing-placeholder *,
+body.light-mode .gemini-typing-placeholder,
+body.light-mode .gemini-typing-placeholder *,
+:root:not(.dark) .gemini-typing-placeholder,
+:root:not(.dark) .gemini-typing-placeholder * {
+  color: #334155 !important;
+}
+
+html.light .gemini-action-plus-btn,
+body.light-mode .gemini-action-plus-btn,
+:root:not(.dark) .gemini-action-plus-btn {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+
+html.light .gemini-action-plus-btn:hover,
+body.light-mode .gemini-action-plus-btn:hover,
+:root:not(.dark) .gemini-action-plus-btn:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+}
+
+html.light .gemini-action-plus-btn.is-open,
+body.light-mode .gemini-action-plus-btn.is-open,
+:root:not(.dark) .gemini-action-plus-btn.is-open {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #b45309 !important;
+}
+
+html.light .gemini-clear-btn,
+body.light-mode .gemini-clear-btn,
+:root:not(.dark) .gemini-clear-btn {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #64748b !important;
+}
+
+html.light .gemini-clear-btn:hover,
+body.light-mode .gemini-clear-btn:hover,
+:root:not(.dark) .gemini-clear-btn:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+}
+
+html.light .gemini-mic-btn,
+body.light-mode .gemini-mic-btn,
+:root:not(.dark) .gemini-mic-btn {
+  color: #475569 !important;
+  background: transparent !important;
+}
+
+html.light .gemini-mic-btn:hover,
+body.light-mode .gemini-mic-btn:hover,
+:root:not(.dark) .gemini-mic-btn:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a !important;
+}
+
+html.light .gemini-live-wave-btn,
+body.light-mode .gemini-live-wave-btn,
+:root:not(.dark) .gemini-live-wave-btn {
+  background: rgba(2, 132, 199, 0.08) !important;
+  border-color: rgba(2, 132, 199, 0.22) !important;
+  color: #0284c7 !important;
+}
+
+html.light .gemini-send-btn,
+body.light-mode .gemini-send-btn,
+:root:not(.dark) .gemini-send-btn {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #94a3b8 !important;
+}
+
+html.light .gemini-send-btn.is-ready,
+body.light-mode .gemini-send-btn.is-ready,
+:root:not(.dark) .gemini-send-btn.is-ready {
+  background: #f59e0b !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(245, 158, 11, 0.4) !important;
+}
+
+html.light .gooey-satellite-tray,
+body.light-mode .gooey-satellite-tray,
+:root:not(.dark) .gooey-satellite-tray {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 
+    0 20px 48px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light .gooey-tray-header,
+body.light-mode .gooey-tray-header,
+:root:not(.dark) .gooey-tray-header {
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .gooey-tray-badge,
+body.light-mode .gooey-tray-badge,
+:root:not(.dark) .gooey-tray-badge {
+  color: #0f172a !important;
+}
+
+html.light .gooey-kbd-hint,
+body.light-mode .gooey-kbd-hint,
+:root:not(.dark) .gooey-kbd-hint {
+  color: #64748b !important;
+}
+
+html.light .gooey-tray-close,
+body.light-mode .gooey-tray-close,
+:root:not(.dark) .gooey-tray-close {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #64748b !important;
+}
+
+html.light .gooey-tray-close:hover,
+body.light-mode .gooey-tray-close:hover,
+:root:not(.dark) .gooey-tray-close:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+}
+
+html.light .gooey-liquid-bubble,
+body.light-mode .gooey-liquid-bubble,
+:root:not(.dark) .gooey-liquid-bubble {
+  background: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+}
+
+html.light .gooey-liquid-bubble:hover,
+body.light-mode .gooey-liquid-bubble:hover,
+:root:not(.dark) .gooey-liquid-bubble:hover {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+html.light .bubble-title,
+body.light-mode .bubble-title,
+:root:not(.dark) .bubble-title {
+  color: #0f172a !important;
+}
+
+html.light .bubble-category,
+body.light-mode .bubble-category,
+:root:not(.dark) .bubble-category {
+  color: #64748b !important;
+}
+
+html.light .gooey-connector-droplet,
+body.light-mode .gooey-connector-droplet,
+:root:not(.dark) .gooey-connector-droplet {
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.06) !important;
+}

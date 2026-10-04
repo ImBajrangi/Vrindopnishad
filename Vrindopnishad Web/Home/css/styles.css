@@ -8339,6 +8339,27 @@ h6,
     text-transform: uppercase;
 }
 
+/* Pillar Badge & CTA Theme-Aware Palettes */
+.pillar-badge-scripture,
+.pillar-cta-scripture {
+    color: var(--card-accent-dark, #c3f53c);
+}
+
+.pillar-badge-art,
+.pillar-cta-art {
+    color: var(--card-accent-dark, #eab308);
+}
+
+.pillar-badge-food,
+.pillar-cta-food {
+    color: var(--card-accent-dark, #10b981);
+}
+
+.pillar-badge-tours,
+.pillar-cta-tours {
+    color: var(--card-accent-dark, #a855f7);
+}
+
 .philosophy-card-title {
     font-size: clamp(1.4rem, 2.2vw, 1.75rem);
     font-weight: 700;
@@ -8392,7 +8413,7 @@ h6,
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, opacity 0.2s ease;
 }
 
 .philosophy-split-bar:hover .pillar-cta {
@@ -8401,67 +8422,127 @@ h6,
 
 /* Light / Bright Theme Adaptations for Services Section */
 html.light .philosophy-section,
-body.light-mode .philosophy-section {
+body.light-mode .philosophy-section,
+:root:not(.dark) .philosophy-section {
     background: #ffffff !important;
     color: #0f172a !important;
 }
 
 html.light .philosophy-badge,
-body.light-mode .philosophy-badge {
+body.light-mode .philosophy-badge,
+:root:not(.dark) .philosophy-badge {
     color: #d97706 !important;
 }
 
 html.light .philosophy-title,
-body.light-mode .philosophy-title {
+body.light-mode .philosophy-title,
+:root:not(.dark) .philosophy-title {
     color: #0f172a !important;
 }
 
 html.light .philosophy-desc,
-body.light-mode .philosophy-desc {
+body.light-mode .philosophy-desc,
+:root:not(.dark) .philosophy-desc {
     color: #475569 !important;
 }
 
 html.light .philosophy-split-bar,
-body.light-mode .philosophy-split-bar {
-    background: rgba(248, 250, 252, 0.95) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+body.light-mode .philosophy-split-bar,
+:root:not(.dark) .philosophy-split-bar {
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02) !important;
 }
 
 html.light .philosophy-split-bar:hover,
-body.light-mode .philosophy-split-bar:hover {
+body.light-mode .philosophy-split-bar:hover,
+:root:not(.dark) .philosophy-split-bar:hover {
     background: #ffffff !important;
-    border-color: rgba(217, 119, 6, 0.4) !important;
-    box-shadow: 0 16px 40px rgba(217, 119, 6, 0.14) !important;
+    border-color: rgba(217, 119, 6, 0.35) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08), 0 0 20px rgba(217, 119, 6, 0.08) !important;
+}
+
+html.light .philosophy-card-image-wrap,
+body.light-mode .philosophy-card-image-wrap,
+:root:not(.dark) .philosophy-card-image-wrap {
+    background: transparent !important;
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0) 100%) !important;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0) 100%) !important;
+}
+
+html.light .philosophy-card-img-overlay,
+body.light-mode .philosophy-card-img-overlay,
+:root:not(.dark) .philosophy-card-img-overlay {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.98) 100%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 100%) !important;
 }
 
 html.light .philosophy-card-title,
-body.light-mode .philosophy-card-title {
+body.light-mode .philosophy-card-title,
+:root:not(.dark) .philosophy-card-title {
     color: #0f172a !important;
+    text-shadow: none !important;
 }
 
 html.light .philosophy-card-text,
-body.light-mode .philosophy-card-text {
+body.light-mode .philosophy-card-text,
+:root:not(.dark) .philosophy-card-text {
     color: #475569 !important;
+    text-shadow: none !important;
+}
+
+/* Light Theme High-Contrast Jewel Tone Badges & CTAs */
+html.light .pillar-badge-scripture,
+html.light .pillar-cta-scripture,
+body.light-mode .pillar-badge-scripture,
+body.light-mode .pillar-cta-scripture,
+:root:not(.dark) .pillar-badge-scripture,
+:root:not(.dark) .pillar-cta-scripture {
+    color: #15803d !important;
+}
+
+html.light .pillar-badge-art,
+html.light .pillar-cta-art,
+body.light-mode .pillar-badge-art,
+body.light-mode .pillar-cta-art,
+:root:not(.dark) .pillar-badge-art,
+:root:not(.dark) .pillar-cta-art {
+    color: #b45309 !important;
+}
+
+html.light .pillar-badge-food,
+html.light .pillar-cta-food,
+body.light-mode .pillar-badge-food,
+body.light-mode .pillar-cta-food,
+:root:not(.dark) .pillar-badge-food,
+:root:not(.dark) .pillar-cta-food {
+    color: #047857 !important;
+}
+
+html.light .pillar-badge-tours,
+html.light .pillar-cta-tours,
+body.light-mode .pillar-badge-tours,
+body.light-mode .pillar-cta-tours,
+:root:not(.dark) .pillar-badge-tours,
+:root:not(.dark) .pillar-cta-tours {
+    color: #6d28d9 !important;
 }
 
 html.light .feature-pill,
-body.light-mode .feature-pill {
-    background: rgba(15, 23, 42, 0.05) !important;
-    border-color: rgba(15, 23, 42, 0.1) !important;
+body.light-mode .feature-pill,
+:root:not(.dark) .feature-pill {
+    background: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
     color: #334155 !important;
 }
 
 html.light .philosophy-card-img-badge,
-body.light-mode .philosophy-card-img-badge {
-    background: rgba(255, 255, 255, 0.9) !important;
+body.light-mode .philosophy-card-img-badge,
+:root:not(.dark) .philosophy-card-img-badge {
+    background: rgba(255, 255, 255, 0.92) !important;
     color: #0f172a !important;
-    border-color: rgba(0, 0, 0, 0.12) !important;
-}
-
-html.light .philosophy-card-img-overlay,
-body.light-mode .philosophy-card-img-overlay {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.4) 100%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
 }
 
 /* Light / Bright Theme Adaptations for Sanctuary Recitation Section */

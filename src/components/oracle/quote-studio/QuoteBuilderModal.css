@@ -368,3 +368,97 @@
     justify-content: center !important;
   }
 }
+
+/* ==========================================================================
+   Light / Bright Theme Adaptations for Quote Studio Modal
+   ========================================================================== */
+
+html.light .quote-studio-backdrop,
+body.light-mode .quote-studio-backdrop,
+:root:not(.dark) .quote-studio-backdrop {
+  background: rgba(15, 23, 42, 0.35) !important;
+}
+
+html.light .quote-studio-modal,
+body.light-mode .quote-studio-modal,
+:root:not(.dark) .quote-studio-modal {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 
+    0 28px 70px rgba(0, 0, 0, 0.14),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .quote-studio-header,
+body.light-mode .quote-studio-header,
+:root:not(.dark) .quote-studio-header {
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .aspect-switcher-pills,
+body.light-mode .aspect-switcher-pills,
+:root:not(.dark) .aspect-switcher-pills {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .aspect-pill,
+body.light-mode .aspect-pill,
+:root:not(.dark) .aspect-pill {
+  color: #64748b !important;
+}
+
+html.light .aspect-pill:hover,
+body.light-mode .aspect-pill:hover,
+:root:not(.dark) .aspect-pill:hover {
+  color: #0f172a !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .aspect-pill.is-active,
+body.light-mode .aspect-pill.is-active,
+:root:not(.dark) .aspect-pill.is-active {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .studio-swatches-group,
+body.light-mode .studio-swatches-group,
+:root:not(.dark) .studio-swatches-group {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light .studio-close-btn,
+body.light-mode .studio-close-btn,
+:root:not(.dark) .studio-close-btn {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #64748b !important;
+}
+
+html.light .studio-close-btn:hover,
+body.light-mode .studio-close-btn:hover,
+:root:not(.dark) .studio-close-btn:hover {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #dc2626 !important;
+}
+
+html.light .studio-action-btn.secondary,
+body.light-mode .studio-action-btn.secondary,
+:root:not(.dark) .studio-action-btn.secondary {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+
+html.light .studio-action-btn.secondary:hover,
+body.light-mode .studio-action-btn.secondary:hover,
+:root:not(.dark) .studio-action-btn.secondary:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}

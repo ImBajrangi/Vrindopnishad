@@ -89,7 +89,7 @@ const SCRIPTURE_DATABASE: Record<string, ScripturalResponse> = {
     shloka: 'पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति।\nतदहं भक्त्युपहृतमश्नामि प्रयतात्मनः॥',
     poeticEssenceEn: 'Prepared in pure desi cow ghee without onion or garlic, offered first with heartfelt love as Mahaprasadam for body and soul.',
     poeticEssenceHi: 'शुद्ध देसी घी में निर्मित, लहसुन-प्याज से सर्वथा मुक्त — पहले प्रभु को अर्पित पावन प्रसादम जो आत्मा को तृप्त करे।',
-    bannerImage: '/images/projects/foody_vrinda_hero.png',
+    bannerImage: '/images/projects/foody_vrinda_hero.webp',
     bannerTitleEn: 'Pure Vaishnav Satvik Meals',
     bannerTitleHi: 'शुद्ध वैष्णव सात्विक भोजन',
     bannerCtaUrl: '#services',

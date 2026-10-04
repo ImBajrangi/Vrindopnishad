@@ -548,83 +548,306 @@
 }
 
 /* ====================================================
-   5. MARQUEE 01 CARD & TRACK (PROFESSIONAL REDESIGN)
+   5. MARQUEE 01 CARD & TRACK (CREATIVE SACRED REDESIGN)
    ==================================================== */
+.v-testimonial-section {
+  position: relative;
+  width: 100%;
+  padding: 4.5rem 0 3.5rem 0;
+  overflow: hidden;
+}
+
+.v-testimonial-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+  padding: 0 1.5rem;
+}
+
+.v-testimonial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #f59e0b;
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.v-testimonial-title {
+  font-size: clamp(2rem, 3.8vw, 2.75rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.03em !important;
+  margin: 0 !important;
+  line-height: 1.18 !important;
+}
+
+.v-testimonial-desc {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem) !important;
+  color: #94a3b8 !important;
+  margin: 0 !important;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
 .v-marquee-wrapper {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 1.5rem 0;
+  padding: 1rem 0;
 }
 
 .v-marquee-row {
   display: flex;
   width: 100%;
   overflow: hidden;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .v-marquee-row:last-child {
   margin-bottom: 0;
 }
 
-.v-marquee-card {
-  width: 340px !important;
-  max-width: 340px !important;
-  min-width: 340px !important;
-  padding: 1.5rem !important;
+/* Creative Testimonial Card */
+.creative-testimonial-card {
+  position: relative;
+  width: 380px !important;
+  max-width: 380px !important;
+  min-width: 380px !important;
+  padding: 1.5rem 1.6rem !important;
   box-sizing: border-box !important;
-  border-radius: 1.25rem !important;
-  background: rgba(24, 24, 27, 0.8) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 1.4rem !important;
+  background: rgba(18, 19, 26, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 
+    0 12px 36px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  gap: 1rem !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  gap: 1.15rem !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   flex-shrink: 0 !important;
+  overflow: hidden;
 }
 
-.v-marquee-card:hover {
-  border-color: rgba(245, 158, 11, 0.5) !important;
-  box-shadow: 0 14px 36px rgba(245, 158, 11, 0.15) !important;
-  background: rgba(30, 30, 35, 0.95) !important;
+.creative-testimonial-card:hover {
+  border-color: var(--card-accent-color, rgba(245, 158, 11, 0.6)) !important;
+  box-shadow: 
+    0 18px 48px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(245, 158, 11, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  background: rgba(24, 25, 34, 0.95) !important;
 }
 
-.v-testimonial-stars {
+/* Om Sanskrit Background Watermark */
+.card-om-watermark {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 5.5rem;
+  line-height: 1;
+  font-family: var(--font-hindi, "sama-devanagari", serif);
+  color: #ffffff;
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.creative-testimonial-card:hover .card-om-watermark {
+  opacity: 0.065;
+}
+
+/* Card Top Meta */
+.card-top-meta {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: space-between;
+  width: 100%;
 }
 
-.v-testimonial-quote {
+.card-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.card-rating-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.star-icons-row {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.rating-score {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+/* Quote Section */
+.card-quote-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card-highlight-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.card-body-text {
   font-size: 0.88rem !important;
-  line-height: 1.6 !important;
-  color: rgba(255, 255, 255, 0.9) !important;
+  line-height: 1.62 !important;
+  color: #cbd5e1 !important;
   margin: 0 !important;
   font-weight: 400 !important;
 }
 
-.v-testimonial-avatar {
-  border: 1.5px solid rgba(245, 158, 11, 0.6) !important;
+/* Experience Pill */
+.card-experience-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  width: fit-content;
 }
 
+.exp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.exp-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+
+/* Author Footer */
+.card-author-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.author-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  opacity: 0.7;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.author-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.author-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.verified-icon {
+  color: #10b981;
+}
+
+.author-role {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  line-height: 1.25;
+}
+
+/* Marquee Tracks */
 .v-infinite-track-horizontal {
   display: flex;
   flex-direction: row;
-  gap: 1.25rem;
+  gap: 1.5rem;
   will-change: transform;
 }
 
 .track-row-1 {
-  animation: infiniteScrollH 40s linear infinite;
+  animation: infiniteScrollH 45s linear infinite;
 }
 
 .track-row-2 {
-  animation: infiniteScrollH 35s linear infinite reverse;
+  animation: infiniteScrollH 38s linear infinite reverse;
 }
 
 .v-marquee-wrapper:hover .track-row-1,
@@ -638,69 +861,136 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 12%;
-  max-width: 160px;
+  width: 14%;
+  max-width: 180px;
   pointer-events: none;
   z-index: 5;
 }
 
 .v-marquee-fade-left {
   left: 0;
-  background: linear-gradient(to right, #0f0f11 0%, transparent 100%);
+  background: linear-gradient(to right, #000000 0%, transparent 100%);
 }
 
 .v-marquee-fade-right {
   right: 0;
-  background: linear-gradient(to left, #0f0f11 0%, transparent 100%);
+  background: linear-gradient(to left, #000000 0%, transparent 100%);
 }
 
-/* Light Mode Overrides for Testimonial Marquee */
+/* ====================================================
+   Light / Bright Theme Overrides for Testimonials
+   ==================================================== */
+html.light .v-testimonial-eyebrow,
+body.light-mode .v-testimonial-eyebrow,
+:root:not(.dark) .v-testimonial-eyebrow {
+  background: rgba(217, 119, 6, 0.08) !important;
+  border-color: rgba(217, 119, 6, 0.25) !important;
+  color: #b45309 !important;
+}
+
 html.light .v-testimonial-title,
-body.light-mode .v-testimonial-title {
-  color: #0f0f11 !important;
+body.light-mode .v-testimonial-title,
+:root:not(.dark) .v-testimonial-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
 }
 
 html.light .v-testimonial-desc,
-body.light-mode .v-testimonial-desc {
-  color: #52525b !important;
+body.light-mode .v-testimonial-desc,
+:root:not(.dark) .v-testimonial-desc {
+  color: #475569 !important;
+  text-shadow: none !important;
 }
 
-html.light .v-marquee-card,
-body.light-mode .v-marquee-card {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border: 1px solid rgba(0, 0, 0, 0.1) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
+html.light .creative-testimonial-card,
+body.light-mode .creative-testimonial-card,
+:root:not(.dark) .creative-testimonial-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 
+    0 8px 28px rgba(0, 0, 0, 0.04),
+    0 1px 3px rgba(0, 0, 0, 0.02) !important;
 }
 
-html.light .v-marquee-card:hover,
-body.light-mode .v-marquee-card:hover {
-  border-color: rgba(245, 158, 11, 0.6) !important;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12) !important;
+html.light .creative-testimonial-card:hover,
+body.light-mode .creative-testimonial-card:hover,
+:root:not(.dark) .creative-testimonial-card:hover {
+  border-color: var(--card-accent-color, #d97706) !important;
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.08),
+    0 0 20px rgba(217, 119, 6, 0.08) !important;
+  background: #ffffff !important;
 }
 
-html.light .v-testimonial-quote,
-body.light-mode .v-testimonial-quote {
-  color: #18181b !important;
+html.light .card-om-watermark,
+body.light-mode .card-om-watermark,
+:root:not(.dark) .card-om-watermark {
+  color: #0f172a !important;
+  opacity: 0.03 !important;
 }
 
-html.light .v-testimonial-name,
-body.light-mode .v-testimonial-name {
-  color: #0f0f11 !important;
+html.light .card-rating-chip,
+body.light-mode .card-rating-chip,
+:root:not(.dark) .card-rating-chip {
+  background: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
 }
 
-html.light .v-testimonial-role,
-body.light-mode .v-testimonial-role {
-  color: #71717a !important;
+html.light .card-highlight-title,
+body.light-mode .card-highlight-title,
+:root:not(.dark) .card-highlight-title {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+html.light .card-body-text,
+body.light-mode .card-body-text,
+:root:not(.dark) .card-body-text {
+  color: #334155 !important;
+  text-shadow: none !important;
+}
+
+html.light .card-experience-pill,
+body.light-mode .card-experience-pill,
+:root:not(.dark) .card-experience-pill {
+  background: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .exp-text,
+body.light-mode .exp-text,
+:root:not(.dark) .exp-text {
+  color: #64748b !important;
+}
+
+html.light .card-author-footer,
+body.light-mode .card-author-footer,
+:root:not(.dark) .card-author-footer {
+  border-top-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .author-name,
+body.light-mode .author-name,
+:root:not(.dark) .author-name {
+  color: #0f172a !important;
+}
+
+html.light .author-role,
+body.light-mode .author-role,
+:root:not(.dark) .author-role {
+  color: #64748b !important;
 }
 
 html.light .v-marquee-fade-left,
-body.light-mode .v-marquee-fade-left {
-  background: linear-gradient(to right, #ffffff 0%, transparent 100%);
+body.light-mode .v-marquee-fade-left,
+:root:not(.dark) .v-marquee-fade-left {
+  background: linear-gradient(to right, #ffffff 0%, transparent 100%) !important;
 }
 
 html.light .v-marquee-fade-right,
-body.light-mode .v-marquee-fade-right {
-  background: linear-gradient(to left, #ffffff 0%, transparent 100%);
+body.light-mode .v-marquee-fade-right,
+:root:not(.dark) .v-marquee-fade-right {
+  background: linear-gradient(to left, #ffffff 0%, transparent 100%) !important;
 }
 
 @keyframes infiniteScrollH {

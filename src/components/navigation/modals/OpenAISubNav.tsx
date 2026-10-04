@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './OpenAISubNav.css';
 
-export type SubNavTabType = 'get-started' | 'go-further' | 'use-cases';
+export type SubNavTabType = 'get-started' | 'go-further';
 
 interface OpenAISubNavProps {
   lang?: 'english' | 'hindi';
@@ -129,14 +129,6 @@ export const OpenAISubNav: React.FC<OpenAISubNavProps> = ({
             className={`openai-subnav-tab ${activeTab === 'go-further' ? 'active' : ''}`}
           >
             {lang === 'hindi' ? 'वैदिक ग्रन्थ' : 'Scriptures'}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection('use-cases-section', 'use-cases')}
-            className={`openai-subnav-tab ${activeTab === 'use-cases' ? 'active' : ''}`}
-          >
-            {lang === 'hindi' ? 'साधना एवं मन्त्र' : 'Meditation'}
           </button>
         </div>
       </div>

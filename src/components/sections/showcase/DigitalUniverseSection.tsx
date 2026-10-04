@@ -12,7 +12,7 @@ export const DigitalUniverseSection: React.FC<DigitalUniverseSectionProps> = ({ 
         <div className="universe-visual staggered-item">
           <div className="universe-image-wrapper">
             <img
-              src="/images/krshn/vrindopnishad-digital-universe.jpg"
+              src="/images/krshn/vrindopnishad-digital-universe.webp"
               alt="Vrindopnishad Digital Universe"
               loading="lazy"
             />

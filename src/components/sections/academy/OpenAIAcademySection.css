@@ -300,341 +300,118 @@
 }
 
 
-/* --------------------------------------------------------------------------
-   SECTION 03: 3-COLUMN MINIMAL EDITORIAL CARDS
-   -------------------------------------------------------------------------- */
-.layout-section-3-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-}
-
-.usecase-card {
-  position: relative;
-  background: rgba(20, 20, 25, 0.65);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 2.25rem 1.85rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
-  min-height: 320px;
-}
-
-.usecase-card-watermark {
-  position: absolute;
-  bottom: -1rem;
-  right: 0.5rem;
-  font-size: 11rem;
-  font-family: Georgia, serif;
-  color: rgba(255, 255, 255, 0.025);
-  pointer-events: none;
-  line-height: 1;
-  user-select: none;
-  transition: color 0.4s ease;
-}
-
-.usecase-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.35rem;
-  z-index: 2;
-}
-
-.usecase-icon-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.35s ease;
-}
-
-.usecase-num-pill {
-  font-family: monospace;
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 0.25rem 0.65rem;
-}
-
-.usecase-card-body {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1.5rem;
-}
-
-.usecase-badge {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  margin-bottom: 0.55rem;
-  text-transform: uppercase;
-  border-radius: 999px;
-  padding: 0.22rem 0.65rem;
-  width: fit-content;
-  transition: all 0.3s ease;
-}
-
-.usecase-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 0.55rem 0;
-  line-height: 1.28;
-}
-
-.usecase-desc {
-  font-size: 0.92rem;
-  color: #94a3b8;
-  line-height: 1.58;
-  margin: 0 0 1.25rem 0;
-}
-
-.usecase-features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.usecase-pill {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.74rem;
-  font-weight: 600;
-  border-radius: 999px;
-  padding: 0.28rem 0.65rem;
-  transition: all 0.3s ease;
-}
-
-.usecase-btn {
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  padding: 0.58rem 1.25rem;
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 2;
-}
-
-/* CARD 1: EVERYDAY SADHANA (Electric Neon Chartreuse #c3f53c) */
-.usecase-card.card-sadhana:hover {
-  border-color: rgba(195, 245, 60, 0.6) !important;
-  background: rgba(22, 24, 18, 0.9) !important;
-}
-
-.usecase-card.card-sadhana:hover .usecase-card-watermark {
-  color: rgba(195, 245, 60, 0.08) !important;
-}
-
-.usecase-icon-box.icon-sadhana {
-  background: rgba(195, 245, 60, 0.15) !important;
-  color: #c3f53c !important;
-  border: 1px solid rgba(195, 245, 60, 0.4) !important;
-}
-
-.usecase-badge.badge-sadhana {
-  color: #c3f53c !important;
-  background: rgba(195, 245, 60, 0.12) !important;
-  border: 1px solid rgba(195, 245, 60, 0.28) !important;
-}
-
-.usecase-pill.pill-sadhana {
-  color: #e2f89c !important;
-  background: rgba(195, 245, 60, 0.08) !important;
-  border: 1px solid rgba(195, 245, 60, 0.22) !important;
-}
-
-.usecase-btn.usecase-btn-sadhana {
-  background: linear-gradient(135deg, #c3f53c 0%, #a2de10 100%) !important;
-  border: 1px solid #c3f53c !important;
-  color: #08080a !important;
-}
-
-
-/* CARD 2: SATVIC MEALS (Soft Pastel Mint Lime #b2fcab) */
-.usecase-card.card-meals:hover {
-  border-color: rgba(178, 252, 171, 0.6) !important;
-  background: rgba(20, 26, 20, 0.9) !important;
-}
-
-.usecase-card.card-meals:hover .usecase-card-watermark {
-  color: rgba(178, 252, 171, 0.08) !important;
-}
-
-.usecase-icon-box.icon-meals {
-  background: rgba(178, 252, 171, 0.15) !important;
-  color: #b2fcab !important;
-  border: 1px solid rgba(178, 252, 171, 0.4) !important;
-}
-
-.usecase-badge.badge-meals {
-  color: #b2fcab !important;
-  background: rgba(178, 252, 171, 0.12) !important;
-  border: 1px solid rgba(178, 252, 171, 0.28) !important;
-}
-
-.usecase-pill.pill-meals {
-  color: #d8ffd4 !important;
-  background: rgba(178, 252, 171, 0.08) !important;
-  border: 1px solid rgba(178, 252, 171, 0.22) !important;
-}
-
-.usecase-btn.usecase-btn-meals {
-  background: linear-gradient(135deg, #b2fcab 0%, #8ee087 100%) !important;
-  border: 1px solid #b2fcab !important;
-  color: #092408 !important;
-}
-
-
-/* CARD 3: BRAJ YATRA (Soft Pastel Aqua Cyan #a1e8ea) */
-.usecase-card.card-yatra:hover {
-  border-color: rgba(161, 232, 234, 0.6) !important;
-  background: rgba(18, 25, 26, 0.9) !important;
-}
-
-.usecase-card.card-yatra:hover .usecase-card-watermark {
-  color: rgba(161, 232, 234, 0.08) !important;
-}
-
-.usecase-icon-box.icon-yatra {
-  background: rgba(161, 232, 234, 0.15) !important;
-  color: #a1e8ea !important;
-  border: 1px solid rgba(161, 232, 234, 0.4) !important;
-}
-
-.usecase-badge.badge-yatra {
-  color: #a1e8ea !important;
-  background: rgba(161, 232, 234, 0.12) !important;
-  border: 1px solid rgba(161, 232, 234, 0.28) !important;
-}
-
-.usecase-pill.pill-yatra {
-  color: #d1f7f8 !important;
-  background: rgba(161, 232, 234, 0.08) !important;
-  border: 1px solid rgba(161, 232, 234, 0.22) !important;
-}
-
-.usecase-btn.usecase-btn-yatra {
-  background: linear-gradient(135deg, #a1e8ea 0%, #76d2d5 100%) !important;
-  border: 1px solid #a1e8ea !important;
-  color: #052426 !important;
-}
-
-/* Light Mode Overrides */
+/* ==========================================================================
+   Light / Bright Theme Overrides for Academy Section
+   ========================================================================== */
 html.light .openai-section-title,
 body.light-mode .openai-section-title,
+:root:not(.dark) .openai-section-title,
 html.light .academy-bento-title,
 body.light-mode .academy-bento-title,
-html.light .usecase-title,
-body.light-mode .usecase-title {
+:root:not(.dark) .academy-bento-title {
   color: #0f172a !important;
   text-shadow: none !important;
 }
 
 html.light .openai-section-subtitle,
 body.light-mode .openai-section-subtitle,
+:root:not(.dark) .openai-section-subtitle,
 html.light .openai-bar-desc,
 body.light-mode .openai-bar-desc,
-html.light .usecase-desc,
-body.light-mode .usecase-desc {
+:root:not(.dark) .openai-bar-desc {
   color: #475569 !important;
   text-shadow: none !important;
 }
 
 html.light .openai-split-bar,
 body.light-mode .openai-split-bar,
-html.light .usecase-card,
-body.light-mode .usecase-card {
+:root:not(.dark) .openai-split-bar {
   background: #ffffff !important;
-  border: 1px solid rgba(15, 23, 42, 0.1) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 
+    0 10px 32px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02) !important;
 }
 
 html.light .openai-split-bar:hover,
 body.light-mode .openai-split-bar:hover,
-html.light .usecase-card:hover,
-body.light-mode .usecase-card:hover {
+:root:not(.dark) .openai-split-bar:hover {
   background: #ffffff !important;
-  border-color: rgba(15, 23, 42, 0.22) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  box-shadow: 
+    0 16px 42px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light .openai-bar-image-wrap,
+body.light-mode .openai-bar-image-wrap,
+:root:not(.dark) .openai-bar-image-wrap {
+  background: #ffffff !important;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 60%, rgba(0, 0, 0, 0) 100%) !important;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 60%, rgba(0, 0, 0, 0) 100%) !important;
 }
 
 html.light .openai-bar-img-overlay,
-body.light-mode .openai-bar-img-overlay {
+body.light-mode .openai-bar-img-overlay,
+:root:not(.dark) .openai-bar-img-overlay {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.55) 60%, rgba(255, 255, 255, 0.98) 100%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.6) 100%) !important;
 }
 
 html.light .openai-feature-pill,
 body.light-mode .openai-feature-pill,
-html.light .usecase-pill,
-body.light-mode .usecase-pill {
-  background: rgba(15, 23, 42, 0.05) !important;
-  border-color: rgba(15, 23, 42, 0.1) !important;
-  color: #334155 !important;
+:root:not(.dark) .openai-feature-pill {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  color: #475569 !important;
 }
 
-html.light .usecase-badge,
-body.light-mode .usecase-badge {
-  background: rgba(255, 255, 255, 0.92) !important;
-  color: #0f172a !important;
-  border-color: rgba(15, 23, 42, 0.15) !important;
+html.light .bar-theme-mint .openai-bar-badge,
+body.light-mode .bar-theme-mint .openai-bar-badge,
+:root:not(.dark) .bar-theme-mint .openai-bar-badge {
+  color: #047857 !important;
+  background: #ecfdf5 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
 }
 
-html.light .usecase-num-pill,
-body.light-mode .usecase-num-pill {
-  background: rgba(15, 23, 42, 0.06) !important;
-  color: #0f172a !important;
-  border-color: rgba(15, 23, 42, 0.12) !important;
+html.light .bar-theme-cyan .openai-bar-badge,
+body.light-mode .bar-theme-cyan .openai-bar-badge,
+:root:not(.dark) .bar-theme-cyan .openai-bar-badge {
+  color: #0284c7 !important;
+  background: #f0f9ff !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
 }
 
-html.light .usecase-card-watermark,
-body.light-mode .usecase-card-watermark {
-  color: rgba(15, 23, 42, 0.04) !important;
-}
-
-html.light .openai-bar-cta,
-body.light-mode .openai-bar-cta,
-html.light .usecase-btn,
-body.light-mode .usecase-btn,
-html.light .usecase-btn-cyan,
-body.light-mode .usecase-btn-cyan,
-html.light .usecase-btn-sky,
-body.light-mode .usecase-btn-sky {
-  background: #0f172a !important;
+html.light .bar-theme-mint .openai-bar-cta,
+body.light-mode .bar-theme-mint .openai-bar-cta,
+:root:not(.dark) .bar-theme-mint .openai-bar-cta {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
   color: #ffffff !important;
   border: none !important;
-  box-shadow: none !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28) !important;
 }
 
-html.light .openai-split-bar:hover .openai-bar-cta,
-body.light-mode .openai-split-bar:hover .openai-bar-cta,
-html.light .usecase-card:hover .usecase-btn,
-body.light-mode .usecase-card:hover .usecase-btn {
-  background: #1e293b !important;
+html.light .bar-theme-cyan .openai-bar-cta,
+body.light-mode .bar-theme-cyan .openai-bar-cta,
+:root:not(.dark) .bar-theme-cyan .openai-bar-cta {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
   color: #ffffff !important;
-  box-shadow: none !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
+}
+
+html.light .bar-theme-mint:hover .openai-bar-cta,
+body.light-mode .bar-theme-mint:hover .openai-bar-cta,
+:root:not(.dark) .bar-theme-mint:hover .openai-bar-cta {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4) !important;
+}
+
+html.light .bar-theme-cyan:hover .openai-bar-cta,
+body.light-mode .bar-theme-cyan:hover .openai-bar-cta,
+:root:not(.dark) .bar-theme-cyan:hover .openai-bar-cta {
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%) !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4) !important;
 }
 
 @media (max-width: 960px) {

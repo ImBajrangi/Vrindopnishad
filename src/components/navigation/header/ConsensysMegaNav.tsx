@@ -279,7 +279,7 @@ export const ConsensysMegaNav: React.FC<ConsensysMegaNavProps> = ({
                   else openAuthModal('signin');
                 }}
                 className="consensys-action-btn signin-btn desktop-only"
-                title="Sign In / Register"
+                title="Register"
               >
                 <LogIn size={15} />
                 <span className="auth-btn-label">{lang === 'hindi' ? 'साइन इन' : 'Sign In'}</span>

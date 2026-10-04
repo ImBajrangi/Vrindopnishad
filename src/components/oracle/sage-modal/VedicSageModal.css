@@ -422,3 +422,159 @@
     justify-content: center !important;
   }
 }
+
+/* ==========================================================================
+   Light / Bright Theme Adaptations for Vedic Sage Oracle Modal
+   ========================================================================== */
+
+html.light .sage-soul-backdrop,
+body.light-mode .sage-soul-backdrop,
+:root:not(.dark) .sage-soul-backdrop {
+  background: rgba(15, 23, 42, 0.3) !important;
+}
+
+html.light .sage-soul-card,
+body.light-mode .sage-soul-card,
+:root:not(.dark) .sage-soul-card {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 
+    0 24px 60px rgba(0, 0, 0, 0.14),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    0 0 35px rgba(245, 158, 11, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .sage-soul-header,
+body.light-mode .sage-soul-header,
+:root:not(.dark) .sage-soul-header {
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .sage-soul-source,
+body.light-mode .sage-soul-source,
+:root:not(.dark) .sage-soul-source {
+  color: #b45309 !important;
+}
+
+html.light .sage-drone-pill,
+body.light-mode .sage-drone-pill,
+:root:not(.dark) .sage-drone-pill {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+
+html.light .sage-drone-pill:hover,
+body.light-mode .sage-drone-pill:hover,
+:root:not(.dark) .sage-drone-pill:hover {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #b45309 !important;
+}
+
+html.light .sage-drone-pill.is-playing,
+body.light-mode .sage-drone-pill.is-playing,
+:root:not(.dark) .sage-drone-pill.is-playing {
+  background: #f59e0b !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+}
+
+html.light .sage-mini-btn,
+body.light-mode .sage-mini-btn,
+:root:not(.dark) .sage-mini-btn {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #64748b !important;
+}
+
+html.light .sage-mini-btn:hover,
+body.light-mode .sage-mini-btn:hover,
+:root:not(.dark) .sage-mini-btn:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html.light .sage-mini-btn.close:hover,
+body.light-mode .sage-mini-btn.close:hover,
+:root:not(.dark) .sage-mini-btn.close:hover {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #dc2626 !important;
+}
+
+html.light .sage-soul-verse,
+body.light-mode .sage-soul-verse,
+:root:not(.dark) .sage-soul-verse {
+  border-left-color: #d97706 !important;
+}
+
+html.light .soul-sanskrit-shloka,
+body.light-mode .soul-sanskrit-shloka,
+:root:not(.dark) .soul-sanskrit-shloka {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+
+html.light .sage-soul-meaning,
+body.light-mode .sage-soul-meaning,
+:root:not(.dark) .sage-soul-meaning {
+  background: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .soul-essence-text,
+body.light-mode .soul-essence-text,
+:root:not(.dark) .soul-essence-text {
+  color: #334155 !important;
+  text-shadow: none !important;
+}
+
+html.light .soul-schedule-chip,
+body.light-mode .soul-schedule-chip,
+:root:not(.dark) .soul-schedule-chip {
+  background: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .chip-place,
+body.light-mode .chip-place,
+:root:not(.dark) .chip-place {
+  color: #0f172a !important;
+}
+
+html.light .chip-note,
+body.light-mode .chip-note,
+:root:not(.dark) .chip-note {
+  color: #64748b !important;
+}
+
+html.light .chip-time,
+body.light-mode .chip-time,
+:root:not(.dark) .chip-time {
+  color: #b45309 !important;
+  background: rgba(245, 158, 11, 0.12) !important;
+}
+
+html.light .soul-action-btn.outline,
+body.light-mode .soul-action-btn.outline,
+:root:not(.dark) .soul-action-btn.outline {
+  background: #f1f5f9 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+
+html.light .soul-action-btn.outline:hover,
+body.light-mode .soul-action-btn.outline:hover,
+:root:not(.dark) .soul-action-btn.outline:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html.light .sage-soul-droplet,
+body.light-mode .sage-soul-droplet,
+:root:not(.dark) .sage-soul-droplet {
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.06) !important;
+}

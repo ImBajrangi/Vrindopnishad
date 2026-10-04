@@ -9,7 +9,7 @@ export const StorySection: React.FC = () => {
         <div className="story-visual staggered-item">
           <div className="story-image-wrapper">
             <img 
-              src="/images/krshn/vrindopnishad-story.jpg"
+              src="/images/krshn/vrindopnishad-story.webp"
               alt="Vrindopnishad Story" 
               loading="lazy" 
             />
