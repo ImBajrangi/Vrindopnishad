@@ -13,7 +13,7 @@ Vrindopnishad is a spiritual digital sanctuary connecting ancient Vedic scriptur
 
 ### Core Tenets
 1. **Soulful & Poetic Over Heavy Academic Clutter**:
-   - Scriptures and commentaries are distilled into their emotional essence (*Bhava* and *Rasa*) rather than dense, exhausting commentary blocks.
+   - Scriptures and commentaries are distilled into their emotional essence (*Bhav* and *Raas*) rather than dense, exhausting commentary blocks.
 2. **Organic Liquid Glassmorphism**:
    - No harsh outlines, rigid borders, or generic boxes. Components utilize deep obsidian glass with high saturation backdrop filters and molten droplet connectors.
 3. **Calm, Intentional Physics (No AI Generic Translations)**:

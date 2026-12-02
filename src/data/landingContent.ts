@@ -1,0 +1,613 @@
+export interface ImageSlotConfig {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+  fit?: 'cover' | 'contain';
+  placeholderLabel?: string;
+}
+
+export interface HeroSlide {
+  id: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  ctaUrl: string;
+  image: ImageSlotConfig;
+}
+
+export interface AshtayamaWatch {
+  id: string;
+  name: string;
+  hindiName: string;
+  timeRange: string;
+  startHour: number;
+  endHour: number;
+  raga: string;
+  featuredPada: string;
+  mood: string;
+  image: ImageSlotConfig;
+}
+
+export interface GranthaEntry {
+  id: string;
+  scope: 'padavali' | 'mahagranth' | 'stotra';
+  title: string;
+  hindiTitle: string;
+  author: string;
+  countLabel: string;
+  ragaOrMeter: string;
+  sampleVerse: string;
+  transliteration: string;
+  purport: string;
+  pathUrl: string;
+  image: ImageSlotConfig;
+}
+
+export interface KrishnaArtwork {
+  id: string;
+  title: string;
+  hindiTitle: string;
+  src: string;
+  alt: string;
+  objectPosition?: string;
+  fit?: 'cover' | 'contain';
+}
+
+export interface EcosystemProject {
+  id: string;
+  name: string;
+  hindiName: string;
+  category: string;
+  domain: string;
+  description: string;
+  href: string;
+  badge?: string;
+  image: ImageSlotConfig;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: { label: string; href: string; external?: boolean }[];
+}
+
+export const KRISHNA_GALLERY: KrishnaArtwork[] = [
+  {
+    id: 'k-08',
+    title: 'Kamal Akash Darshan',
+    hindiTitle: 'कमल आकाश दर्शन',
+    src: '/images/krishna/krishna-08.webp',
+    alt: 'Joyful Bal Krishna ascending amidst white clouds and pink lotuses — Vrindopnishad',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'k-05',
+    title: 'Divya Prism Bansuri',
+    hindiTitle: 'दिव्य वंशी आभा',
+    src: '/images/krishna/krishna-05.webp',
+    alt: 'Kishor Krishna with luminous halo and crystal prism rays — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-09',
+    title: 'Venu Naad Ras',
+    hindiTitle: 'वेणु नाद रस',
+    src: '/images/krishna/krishna-09.webp',
+    alt: 'Shri Krishna playing bansuri flute with swirling lotus ribbons — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-12',
+    title: 'Swarna Halo & Mayur',
+    hindiTitle: 'स्वर्ण आभा एवं मयूर',
+    src: '/images/krishna/krishna-12.webp',
+    alt: 'Bal Krishna standing with bansuri flute, peacock, and golden halo — Vrindopnishad',
+    objectPosition: 'center center',
+    fit: 'contain',
+  },
+  {
+    id: 'k-13',
+    title: 'Morpankh Anand',
+    hindiTitle: 'मोरपंख आनंद',
+    src: '/images/krishna/krishna-13.webp',
+    alt: 'Bal Krishna leaping joyfully amidst shimmering peacock feathers — Vrindopnishad',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'k-14',
+    title: 'Vrindavan Upavan',
+    hindiTitle: 'वृन्दावन उपवन',
+    src: '/images/krishna/krishna-14.webp',
+    alt: 'Sparkling Bal Krishna amidst sunlit Vrindavan meadow blooms — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-04',
+    title: 'Arunodaya Heart Window',
+    hindiTitle: 'अरुणोदय झरोखा',
+    src: '/images/krishna/krishna-04.webp',
+    alt: 'Bal Krishna smiling behind golden sunrise heart-shaped misty glass — Vrindopnishad',
+    objectPosition: 'center 26%',
+  },
+  {
+    id: 'k-06',
+    title: 'Pushpa Dhyan',
+    hindiTitle: 'पुष्प ध्यान',
+    src: '/images/krishna/krishna-06.webp',
+    alt: 'Meditating Bal Krishna seated amidst pastel flowers — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-01',
+    title: 'Kusum Vrishti',
+    hindiTitle: 'कुसुम वृष्टि',
+    src: '/images/krishna/krishna-01.webp',
+    alt: 'Winking Bal Krishna surrounded by pastel spring blossoms — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-02',
+    title: 'Varsha Mayur Pankh',
+    hindiTitle: 'वर्षा मयूर पंख',
+    src: '/images/krishna/krishna-02.webp',
+    alt: 'Bal Krishna holding a rainbow peacock feather behind raindrop glass — Vrindopnishad',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'k-03',
+    title: 'Swadhyaya Kutir',
+    hindiTitle: 'स्वाध्याय कुटीर',
+    src: '/images/krishna/krishna-03.webp',
+    alt: 'Bal Krishna smiling at sunlit reading desk — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-07',
+    title: 'Utsav Pavan',
+    hindiTitle: 'उत्सव पवन',
+    src: '/images/krishna/krishna-07.webp',
+    alt: 'Winking Bal Krishna in festive breeze with rose silk ribbons — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-10',
+    title: 'Gulab Smriti',
+    hindiTitle: 'गुलाब स्मृति',
+    src: '/images/krishna/krishna-10.webp',
+    alt: 'Winking Bal Krishna amidst pastel pink clouds — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'k-11',
+    title: 'Path Sahayak',
+    hindiTitle: 'पाठ सहायक',
+    src: '/images/krishna/krishna-11.webp',
+    alt: 'Bal Krishna holding digital devotional reading companion — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+];
+
+export const SITE_CONTENT = {
+  brand: {
+    name: 'Vrindopnishad',
+    hindi: 'वृन्दोपनिषद्',
+    pathDomain: 'path.vrindopnishad.in',
+    pathUrl: 'https://path.vrindopnishad.in/',
+    tagline: 'Sacred Braj Ras & Sanatan Wisdom Sanctuary',
+    copyright: '© 2026 Vrindopnishad. All rights reserved.',
+  },
+
+  nav: [
+    { label: 'Services', href: '#ecosystem' },
+    { label: 'Gallery', href: '#darshan-gallery' },
+    { label: 'Ashtayama', href: '#ashtayama' },
+    { label: 'Path', href: '#grantha-explorer' },
+    { label: 'Connect', href: '#connect' },
+  ],
+
+  hero: {
+    eyebrow: 'VRINDOPNISHAD · BRAJ & SANATAN PLATFORM',
+    headline: 'Sacred Braj. Built for Today.',
+    description: '47,914+ Braj verses, curated Shri Krishna art, temple yatras & daily seva.',
+    primaryCta: 'Open Path Sanctuary',
+    secondaryCta: 'Explore Services',
+    metrics: [
+      { value: '47,914+', label: 'Verses' },
+      { value: '6', label: 'Platforms' },
+      { value: '131', label: 'Saints' },
+      { value: '8', label: 'Daily Sevas' },
+    ],
+    slides: [
+      {
+        id: 'slide-1',
+        tag: 'Rasik Padavali',
+        title: 'Kamal Akash Darshan',
+        subtitle: '11,959 authentic Braj padas with native raga & Hindi purport',
+        ctaUrl: 'https://path.vrindopnishad.in/',
+        image: {
+          src: '/images/krishna/krishna-08.webp',
+          alt: KRISHNA_GALLERY[0].alt,
+          objectPosition: 'center 25%',
+        },
+      },
+      {
+        id: 'slide-2',
+        tag: 'Sanatan Mahagranths',
+        title: 'Divya Prism Bansuri',
+        subtitle: 'Shrimad Bhagavatam, Valmiki Ramayana & Gita chapters in Laila clarity',
+        ctaUrl: 'https://path.vrindopnishad.in/',
+        image: {
+          src: '/images/krishna/krishna-05.webp',
+          alt: KRISHNA_GALLERY[1].alt,
+          objectPosition: 'center 22%',
+        },
+      },
+      {
+        id: 'slide-3',
+        tag: 'Ashtayama Seva',
+        title: 'Arunodaya Darshan',
+        subtitle: 'Time-synced Vrindavan Panchang watches from Mangala to Shayana',
+        ctaUrl: 'https://path.vrindopnishad.in/',
+        image: {
+          src: '/images/krishna/krishna-04.webp',
+          alt: KRISHNA_GALLERY[6].alt,
+          objectPosition: 'center 26%',
+        },
+      },
+      {
+        id: 'slide-4',
+        tag: 'Nitya Stotra Path',
+        title: 'Venu Naad Ras',
+        subtitle: 'Sanskrit & Braj invocations with word-by-word Shabdarth study',
+        ctaUrl: 'https://path.vrindopnishad.in/',
+        image: {
+          src: '/images/krishna/krishna-09.webp',
+          alt: KRISHNA_GALLERY[2].alt,
+          objectPosition: 'center 22%',
+        },
+      },
+      {
+        id: 'slide-5',
+        tag: 'Braj Saints Archive',
+        title: 'Swarna Halo & Mayur',
+        subtitle: 'Biographies & vani of 131 Vrindavan Rasik Acharyas',
+        ctaUrl: 'https://path.vrindopnishad.in/',
+        image: {
+          src: '/images/krishna/krishna-12.webp',
+          alt: KRISHNA_GALLERY[3].alt,
+          objectPosition: 'center center',
+          fit: 'contain',
+        },
+      },
+      {
+        id: 'slide-6',
+        tag: 'Chitra Vrinda',
+        title: 'Vrindavan Upavan',
+        subtitle: 'Private curated devotional illustrations stamped for Vrindopnishad',
+        ctaUrl: 'https://pic.vrindopnishad.in/',
+        image: {
+          src: '/images/krishna/krishna-14.webp',
+          alt: KRISHNA_GALLERY[5].alt,
+          objectPosition: 'center 22%',
+        },
+      },
+    ] as HeroSlide[],
+  },
+
+  ashtayama: {
+    eyebrow: 'LIVE IST ASHTAYAMA WATCH',
+    heading: 'Live Vrindavan Seva.',
+    subtitle: 'Synced hourly to Vrindavan temple darshan & ragas.',
+    watches: [
+      {
+        id: 'mangala',
+        name: 'Mangala',
+        hindiName: 'मंगला आरती',
+        timeRange: '04:00 – 06:30 IST',
+        startHour: 4,
+        endHour: 6.5,
+        raga: 'Raga Vibhas / Lalit',
+        featuredPada: 'Shri Mangala Ashtakam & Brahma Muhurta Jagan',
+        mood: 'Quiet dawn awakening at Vrindavan nikunj as oil lamps illuminate the sanctum.',
+        image: { src: '/images/krishna/krishna-04.webp', alt: 'Dawn sunrise Bal Krishna', objectPosition: 'center center' },
+      },
+      {
+        id: 'shringar',
+        name: 'Shringar',
+        hindiName: 'शृंगार दर्शन',
+        timeRange: '06:30 – 09:00 IST',
+        startHour: 6.5,
+        endHour: 9,
+        raga: 'Raga Bilaval / Ahir Bhairav',
+        featuredPada: 'Hit Chaurasi — "Joee-Joee Pyaro Kare"',
+        mood: 'Fresh jasmine garlands, golden crown adornment, and morning peacock darshan.',
+        image: {
+          src: '/images/krishna/krishna-12.webp',
+          alt: 'Crowned Bal Krishna with flute and peacock',
+          objectPosition: 'center center',
+          fit: 'contain',
+        },
+      },
+      {
+        id: 'gwala',
+        name: 'Gwala',
+        hindiName: 'ग्वाल लीला',
+        timeRange: '09:00 – 10:30 IST',
+        startHour: 9,
+        endHour: 10.5,
+        raga: 'Raga Devgandhar',
+        featuredPada: 'Sur Sagar — Venugeet & Govardhan Leela',
+        mood: 'Playful departure with Sakhas into sun-warmed green Braj meadows.',
+        image: { src: '/images/krishna/krishna-14.webp', alt: 'Sunlit meadow Bal Krishna', objectPosition: 'center center' },
+      },
+      {
+        id: 'rajbhog',
+        name: 'Rajbhog',
+        hindiName: 'राजभोग दर्शन',
+        timeRange: '10:30 – 13:00 IST',
+        startHour: 10.5,
+        endHour: 13,
+        raga: 'Raga Sarang',
+        featuredPada: 'Radha Sudha Nidhi — "Yasyah Kadapi"',
+        mood: 'Midday royal flute offering amidst golden yellow silk and cool kunja breezes.',
+        image: { src: '/images/krishna/krishna-09.webp', alt: 'Flute playing Shri Krishna', objectPosition: 'center center' },
+      },
+      {
+        id: 'utthapan',
+        name: 'Utthapan',
+        hindiName: 'उत्थापन',
+        timeRange: '15:30 – 16:30 IST',
+        startHour: 15.5,
+        endHour: 16.5,
+        raga: 'Raga Dhanashri / Bhimpalasi',
+        featuredPada: 'Kelimal — Madhyanha-Uttara Vani',
+        mood: 'Joyful afternoon awakening surrounded by fanning peacock feathers and radiant energy.',
+        image: { src: '/images/krishna/krishna-13.webp', alt: 'Joyful leaping Bal Krishna with peacock feathers', objectPosition: 'center center' },
+      },
+      {
+        id: 'bhog',
+        name: 'Bhog',
+        hindiName: 'संध्या भोग',
+        timeRange: '16:30 – 18:00 IST',
+        startHour: 16.5,
+        endHour: 18,
+        raga: 'Raga Gauri',
+        featuredPada: 'Nitya Yamunashtakam & Braj Swadhyaya',
+        mood: 'Late-afternoon flower-adorned seating for fruits, makhan-mishri, and quiet kirtan.',
+        image: { src: '/images/krishna/krishna-06.webp', alt: 'Flower-seated smiling Bal Krishna', objectPosition: 'center center' },
+      },
+      {
+        id: 'sandhya',
+        name: 'Sandhya',
+        hindiName: 'संध्या आरती',
+        timeRange: '18:00 – 20:00 IST',
+        startHour: 18,
+        endHour: 20,
+        raga: 'Raga Yaman Kalyan',
+        featuredPada: 'Chaurasi Pad — Sandhya Aarti Kirtan',
+        mood: 'Twilight stardust glow echoed by conch shells, bells, and evening lamps.',
+        image: { src: '/images/krishna/krishna-05.webp', alt: 'Iridescent twilight Kishor Krishna', objectPosition: 'center center' },
+      },
+      {
+        id: 'shayana',
+        name: 'Shayana',
+        hindiName: 'शयन दर्शन',
+        timeRange: '20:00 – 04:00 IST',
+        startHour: 20,
+        endHour: 24,
+        raga: 'Raga Bageshri / Bihag',
+        featuredPada: 'Byahlo & Podhane Padavali (Shayana Kirtan)',
+        mood: 'Quiet indoor bedside lamp glow and soft curtains as Vrindavan rests for the night.',
+        image: { src: '/images/krishna/krishna-02.webp', alt: 'Cozy night lamp Bal Krishna by window', objectPosition: 'center center' },
+      },
+    ] as AshtayamaWatch[],
+  },
+
+  granthas: {
+    eyebrow: 'PATH.VRINDOPNISHAD.IN · PREVIEW',
+    heading: 'Inside Path Sanctuary.',
+    subtitle: 'Authentic Braj & Sanskrit verses in Laila calligraphy.',
+    entries: [
+      {
+        id: 'hit-chaurasi',
+        scope: 'padavali',
+        title: 'Shri Hit Chaurasi',
+        hindiTitle: 'श्री हित चौरासी',
+        author: 'Shri Hit Harivansh Mahaprabhu',
+        countLabel: '84 Canonical Padas',
+        ragaOrMeter: 'Raga Vibhas · Braj Bhasha',
+        sampleVerse: 'जोई-जोई प्यारो करै सोई मोहि भावै।\nभावै मोहि जोई सोई-सोई करै प्यारे॥',
+        transliteration: 'Joi-joi pyaro karai soi mohi bhavai | Bhavai mohi joi soi-soi karai pyare ||',
+        purport:
+          'Whatever brings joy to my Beloved becomes my sole delight; in mutual selfless love, two hearts move in complete sacred harmony.',
+        pathUrl: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-09.webp', alt: KRISHNA_GALLERY[2].alt, objectPosition: 'center 22%' },
+      },
+      {
+        id: 'radha-sudha-nidhi',
+        scope: 'padavali',
+        title: 'Radha Sudha Nidhi',
+        hindiTitle: 'श्री राधा सुधा निधि',
+        author: 'Shri Hit Harivansh Mahaprabhu',
+        countLabel: '270 Sanskrit Shlokas',
+        ragaOrMeter: 'Shardulvikridita · Sanskrit',
+        sampleVerse: 'यस्याः कदापि वसनाञ्चलखेलनोत्थ-\nधन्यातिधन्यपवनेन कृतार्थमानी।',
+        transliteration: 'Yasyah kadapi vasananchala-khelanottha-dhanyatidhanya-pavanena kritarthamani |',
+        purport:
+          'Even the slightest breeze lifting the hem of Shri Radhika’s garment fulfills the deepest longing of the liberated heart.',
+        pathUrl: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-05.webp', alt: KRISHNA_GALLERY[1].alt, objectPosition: 'center 22%' },
+      },
+      {
+        id: 'kelimal',
+        scope: 'padavali',
+        title: 'Kelimal Padavali',
+        hindiTitle: 'केलिमाल पद्यावली',
+        author: 'Swami Haridas Ji Maharaj',
+        countLabel: '110 Rasik Padas',
+        ragaOrMeter: 'Dhrupad · Raga Kedar',
+        sampleVerse: 'माई री सहज जोरी प्रगट भई, जु रंग की गौर-श्याम घन-दामिनि जैसे।',
+        transliteration: 'Mai ri sahaj jori pragat bhai, ju rang ki gaur-shyam ghan-damini jaise |',
+        purport:
+          'O Sakhi, behold the effortless eternal union—luminous golden radiance paired with deep raincloud sapphire like lightning within a cloud.',
+        pathUrl: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-12.webp', alt: KRISHNA_GALLERY[3].alt, objectPosition: 'center center', fit: 'contain' },
+      },
+      {
+        id: 'shrimad-bhagavatam',
+        scope: 'mahagranth',
+        title: 'Shrimad Bhagavatam',
+        hindiTitle: 'श्रीमद्भागवत महापुराण',
+        author: 'Maharshi Vedavyasa',
+        countLabel: '12 Skandhas · 18,000+ Shlokas',
+        ragaOrMeter: 'Anushtubh · Sanskrit & Hindi',
+        sampleVerse: 'सत्यं परं धीमहि।\nजन्माद्यस्य यतोऽन्वयादितरतश्चार्थेष्वभिज्ञः स्वराट्॥',
+        transliteration: 'Janmady asya yato ’nvayad itaratas chartheshv abhijnah svarat | Satyam param dhimahi ||',
+        purport:
+          'We meditate upon that Supreme Absolute Truth from whom the creation, sustenance, and dissolution of the cosmos eternally proceed.',
+        pathUrl: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-03.webp', alt: KRISHNA_GALLERY[10].alt, objectPosition: 'center 22%' },
+      },
+      {
+        id: 'valmiki-ramayana',
+        scope: 'mahagranth',
+        title: 'Valmiki Ramayana',
+        hindiTitle: 'श्रीमद् वाल्मीकि रामायण',
+        author: 'Adi Kavi Maharshi Valmiki',
+        countLabel: '7 Kandas · 24,000 Shlokas',
+        ragaOrMeter: 'Anushtubh Chhanda · Sanskrit',
+        sampleVerse: 'तपःस्वाध्यायनिरतं तपस्वी वाग्विदां वरम्।\nनारदं परिपप्रच्छ वाल्मीकिर्मुनिपुङ्गवम्॥',
+        transliteration: 'Tapah-svadhyaya-niratam tapasvi vagvidam varam | Naradam paripaprachchha Valmikir muni-pungavam ||',
+        purport:
+          'Devoted to austerity and sacred scriptural study, Sage Valmiki inquired of Narada, the foremost among the wise, regarding the ideal embodied dharma.',
+        pathUrl: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-06.webp', alt: KRISHNA_GALLERY[7].alt, objectPosition: 'center 22%' },
+      },
+      {
+        id: 'nitya-stotra',
+        scope: 'stotra',
+        title: 'Nitya Stotra & Aarti Sangrah',
+        hindiTitle: 'नित्य स्तोत्र एवं आरती',
+        author: 'Sanatan Upasana Sampradaya',
+        countLabel: 'Daily Stotras · 8 Prahar Seva',
+        ragaOrMeter: 'Chhanda · Morning & Sandhya',
+        sampleVerse: 'कस्तूरीतिलकं ललाटपटले वक्षःस्थले कौस्तुभं।\nनासाग्रे वरमौक्तिकं करतले वेणुं करे कङ्कणम्॥',
+        transliteration: 'Kasturi-tilakam lalata-patale vakshah-sthale kaustubham | Nasagre vara-mauktikam karatale venum kare kankanam ||',
+        purport:
+          'With musk tilak adorning His forehead, the Kaustubha gem shining upon His chest, a pearl at His nose, and the flute held lovingly in His hands—we bow to Balagopal.',
+        pathUrl: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-02.webp', alt: KRISHNA_GALLERY[9].alt, objectPosition: 'center 25%' },
+      },
+    ] as GranthaEntry[],
+  },
+
+  ecosystem: {
+    eyebrow: 'OUR PLATFORMS & SERVICES',
+    heading: 'Six Living Portals Across Devotion, Yatra, Art & Learning.',
+    projects: [
+      {
+        id: 'path',
+        name: 'Vrindopnishad Path',
+        hindiName: 'वृन्दोपनिषद् पाठ',
+        category: 'Scripture Sanctuary',
+        domain: 'path.vrindopnishad.in',
+        badge: 'Flagship',
+        description: '47,914+ Braj padas, Mahagranths & live IST Ashtayama.',
+        href: 'https://path.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-08.webp', alt: 'Vrindopnishad Path Sanctuary', objectPosition: 'center 25%' },
+      },
+      {
+        id: 'vrinda-tours',
+        name: 'Vrinda Tours',
+        hindiName: 'वृन्दा टूर्स',
+        category: 'Brij Yatra & Travels',
+        domain: 'to.vrindopnishad.in',
+        description: '84 Kos Braj Parikrama tours, temple darshan & stays.',
+        href: 'https://to.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-14.webp', alt: 'Vrinda Tours Braj Yatra', objectPosition: 'center 22%' },
+      },
+      {
+        id: 'chitra-vrinda',
+        name: 'Chitra Vrinda',
+        hindiName: 'चित्र वृन्दा',
+        category: 'Sacred Art Archive',
+        domain: 'pic.vrindopnishad.in',
+        description: 'Shri Krishna artworks, temple jhanki & curated galleries.',
+        href: 'https://pic.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-05.webp', alt: 'Chitra Vrinda Gallery', objectPosition: 'center 22%' },
+      },
+      {
+        id: 'bhav',
+        name: 'Bhav Sanctuary',
+        hindiName: 'भाव संगम',
+        category: 'Daily Reflections',
+        domain: 'bhav.vrindopnishad.in',
+        description: 'Daily meditative Rasik quotes & festival notes.',
+        href: 'https://bhav.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-04.webp', alt: 'Bhav Sanctuary', objectPosition: 'center 25%' },
+      },
+      {
+        id: 'foody-vrinda',
+        name: 'Foody Vrinda',
+        hindiName: 'फूडी वृन्दा',
+        category: 'Satvik Kitchen',
+        domain: 'eat.vrindopnishad.in',
+        description: 'Pure satvik Braj meals & prasadam delivery.',
+        href: 'https://eat.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-11.webp', alt: 'Foody Vrinda mobile ordering', objectPosition: 'center center' },
+      },
+      {
+        id: 'skill-tadka',
+        name: 'skillTadka',
+        hindiName: 'स्किल तड़का',
+        category: 'Learning Studio',
+        domain: 'edu.vrindopnishad.in',
+        description: 'Sanskrit & modern creative skill courses.',
+        href: 'https://edu.vrindopnishad.in/',
+        image: { src: '/images/krishna/krishna-03.webp', alt: 'skillTadka Education', objectPosition: 'center 22%' },
+      },
+    ] as EcosystemProject[],
+  },
+
+  connect: {
+    eyebrow: 'STAY CONNECTED',
+    heading: 'Follow Daily Darshan & Releases.',
+    description: 'Join WhatsApp Darshan channels or get seasonal festival & art notes.',
+    whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb6UR3Z9mrGcDXbHzA1Q',
+    darshanGroupUrl: 'https://chat.whatsapp.com/LUMjP73wwyY9C1DNYeyoGu',
+  },
+
+  footer: {
+    columns: [
+      {
+        heading: 'Path Sanctuary',
+        links: [
+          { label: 'Vrindopnishad Path', href: 'https://path.vrindopnishad.in/', external: true },
+          { label: 'Live Ashtayama Seva', href: '#ashtayama' },
+          { label: 'Grantha Preview', href: '#grantha-explorer' },
+          { label: 'Krishna Gallery', href: '#darshan-gallery' },
+        ],
+      },
+      {
+        heading: 'Vrindopnishad Ecosystem',
+        links: [
+          { label: 'Vrinda Tours (Travels)', href: 'https://to.vrindopnishad.in/', external: true },
+          { label: 'Chitra Vrinda', href: 'https://pic.vrindopnishad.in/', external: true },
+          { label: 'Foody Vrinda', href: 'https://eat.vrindopnishad.in/', external: true },
+          { label: 'Bhav Sanctuary', href: 'https://bhav.vrindopnishad.in/', external: true },
+          { label: 'skillTadka (Edu)', href: 'https://edu.vrindopnishad.in/', external: true },
+        ],
+      },
+      {
+        heading: 'Community & Channels',
+        links: [
+          { label: 'Instagram', href: 'https://www.instagram.com/vrindopnishad/', external: true },
+          { label: 'YouTube', href: 'https://www.youtube.com/@vrindopnishad/', external: true },
+          { label: 'Facebook', href: 'https://www.facebook.com/vrindopnishad/', external: true },
+          { label: 'Pinterest', href: 'https://www.pinterest.com/vrindopnishad/', external: true },
+          { label: 'WhatsApp Channel', href: 'https://whatsapp.com/channel/0029Vb6UR3Z9mrGcDXbHzA1Q', external: true },
+          { label: 'Daily Darshan Group', href: 'https://chat.whatsapp.com/LUMjP73wwyY9C1DNYeyoGu', external: true },
+        ],
+      },
+    ] as FooterColumn[],
+  },
+};

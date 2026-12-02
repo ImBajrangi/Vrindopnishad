@@ -21,8 +21,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description: 'Delicious satvik homemade meals delivered fresh to your doorstep',
     descriptionHindi: 'स्वादिष्ट सात्विक भोजन आपके द्वार तक',
     imageUrl: '/images/projects/foody_vrinda_hero.jpg',
-    link: '#services',
-    isExternal: false,
+    link: 'https://eat.vrindopnishad.in/',
+    isExternal: true,
   },
   {
     id: 'chitra-vrinda',

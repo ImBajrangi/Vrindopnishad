@@ -4,3 +4,4 @@ dist/*
 .vite/
 .originkit/
 .env.local
+.wrangler/
