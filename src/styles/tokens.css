@@ -1,28 +1,38 @@
 /* ==========================================================================
-   Vrindopnishad Editorial Design Tokens
-   Pure flat cotton paper, stone, museum white, and charcoal ink.
-   Zero gradients — artwork supplies 100% of the chromatic vibrancy.
+   Vrindopnishad Editorial Design Tokens (Auto Light & Dark System Theme)
+   Pure flat matte surfaces — artwork supplies 100% of chromatic vibrancy.
    ========================================================================== */
 
 :root {
-  /* Architectural Paper & Ink Surfaces */
+  color-scheme: light dark;
+
+  /* Adaptive Editorial Surfaces (Light Default) */
   --paper: #F8F6F1;
   --surface: #FFFFFF;
   --stone: #EFECE4;
   --stone-deep: #E5E0D5;
+
+  /* Fixed Dark Surface Palette (Connect band & Lightbox remain deep obsidian) */
   --obsidian: #141413;
   --obsidian-soft: #242422;
 
-  /* Ink Hierarchy (WCAG AAA/AA tested) */
+  /* Adaptive Ink Hierarchy */
   --ink: #141413;
   --ink-secondary: #3A3832;
   --ink-muted: #666257;
   --ink-on-dark: #FFFFFF;
   --ink-on-dark-muted: #D8D4C9;
 
-  /* Subtle Devotional Accents (flat solid tones only, zero neon/gradient) */
-  --tilak: #B45309;        /* Warm saffron ochre for Devanagari sub-labels */
-  --peacock: #15803D;      /* Clean emerald for live IST status dot */
+  /* Adaptive Primary Control Polarity */
+  --cta-bg: #141413;
+  --cta-hover: #2A2A27;
+  --cta-ink: #FFFFFF;
+  --cta-ink-muted: #D8D4C9;
+
+  /* Subtle Devotional Accents (flat solid tones only, zero gradients) */
+  --tilak: #B45309;
+  --peacock: #15803D;
+  --peacock-soft: rgba(21, 128, 61, 0.12);
   --alert: #B91C1C;
 
   /* Fine Editorial Hairlines */
@@ -41,11 +51,37 @@
   --font-sans: 'Hanken Grotesk', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sacred: 'Laila', 'Noto Sans Devanagari', Georgia, serif;
 
-  /* Quiet Motion (Zero ScrollTrigger, Zero Hover translateY) */
+  /* Quiet Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 150ms;
 
   /* Layout */
   --container-max: 1280px;
   --gutter: clamp(1rem, 4vw, 3rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111110;
+    --surface: #1A1A18;
+    --stone: #161614;
+    --stone-deep: #242320;
+
+    --ink: #F5F2EB;
+    --ink-secondary: #D4CFC4;
+    --ink-muted: #9E988B;
+
+    --cta-bg: #F5F2EB;
+    --cta-hover: #E5E0D5;
+    --cta-ink: #141413;
+    --cta-ink-muted: #524F47;
+
+    --tilak: #F59E0B;
+    --peacock: #34D399;
+    --peacock-soft: rgba(52, 211, 153, 0.16);
+    --alert: #F87171;
+
+    --rule: rgba(255, 255, 255, 0.11);
+    --rule-strong: rgba(255, 255, 255, 0.22);
+  }
 }
