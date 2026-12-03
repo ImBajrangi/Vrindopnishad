@@ -175,7 +175,7 @@ export function useNaadPlayer(): NaadPlayerState {
       setDockVisible(true);
       setNoticeText(
         reason ||
-          'Guided Raga Sanctuary active (original @talhati video disables third-party website embeds).'
+          'Guided Raga Sanctuary active (external video restricts inline playback — synced acoustic Raga + Padavali playing).'
       );
       const started = naadAudioEngine.startTanpura(track.raga, pitchKey, tanpuraVolume);
       if (started) setTanpuraOn(true);

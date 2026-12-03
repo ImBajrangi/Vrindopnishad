@@ -2092,7 +2092,7 @@ footer[id] {
 }
 
 /* ==========================================================================
-   NAAD & TALHATI SANCTUARY (Audio-Visual Kirtan Studio & Persistent Dock)
+   NAAD SANCTUARY (Audio-Visual Kirtan Studio & Persistent Dock)
    Concentric nesting rule: studio outer 20px, pad 12px -> inner surfaces 8px.
    ========================================================================== */
 .naad-studio {
@@ -2500,7 +2500,7 @@ footer[id] {
   margin: 0.25rem 0 0;
 }
 
-/* Searchable 277-Track @talhati Browser */
+/* Searchable 277-Track Sacred Kirtan Browser */
 .naad-catalog {
   background: var(--paper);
   border: 1px solid var(--rule);

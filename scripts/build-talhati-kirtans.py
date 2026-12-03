@@ -294,19 +294,27 @@ def main():
         raga = infer_raga(raw_title, rec["rag"] if rec else "")
         prahar = infer_prahar(raw_title, raga)
 
-        # Extract Sant cue if rec not matched
-        author = rec["author"] if rec and rec["author"] else "Shri Indresh Ji · Talhati"
-        grantha = rec["grantha"] if rec and rec["grantha"] else "Talhati Satsang Archive"
+        # Extract Sant cue if rec not matched; never expose third-party channel handles
+        author = rec["author"] if rec and rec["author"] else "Vrindopnishad Rasik Vani"
+        grantha = rec["grantha"] if rec and rec["grantha"] else "Sacred Kirtan Sanctuary"
         lines = rec["lines"][:16] if rec else []
         purport = rec["purport"][:240] if rec else ""
         if rec:
             matched_count += 1
 
+        # Clean channel boilerplates from fullTitle for display/search safety
+        sanitized_full = re.sub(
+            r"\s*[\|।]+\s*(Shri Indresh Ji|Indresh Ji|Talhati|तलहटी|इंद्रेश\s*जी|इन्द्रेश\s*जी)[^\|।]*",
+            "",
+            raw_title,
+            flags=re.IGNORECASE,
+        ).strip(" |।")
+
         output.append(
             {
                 "id": yt_id,
                 "title": hindi_title,
-                "fullTitle": raw_title,
+                "fullTitle": sanitized_full or hindi_title,
                 "author": author,
                 "grantha": grantha,
                 "raga": raga,

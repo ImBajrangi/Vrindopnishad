@@ -122,7 +122,7 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
     <div id="naad-sanctuary" className="naad-studio" aria-labelledby="naad-studio-heading">
       <div className="naad-studio__head">
         <div>
-          <span className="kicker">NAAD &amp; TALHATI SANCTUARY · @TALHATI</span>
+          <span className="kicker">NAAD SANCTUARY · VRINDOPNISHAD AUDIO &amp; RAGA</span>
           <h3 id="naad-studio-heading" className="naad-studio__title font-sacred" lang="hi">
             {activeTrack.title}
           </h3>
@@ -367,7 +367,7 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
           ) : (
             <div className="naad-no-lyrics">
               <p>
-                Live Satsang recording from the @talhati archive. Switch to any of the{' '}
+                Sacred Satsang recording in the Naad archive. Switch to any of the{' '}
                 <strong>131 lyric-verified recordings</strong> below for synced couplets, or pluck the{' '}
                 <strong>{activeTrack.raga}</strong> swaras directly:
               </p>
@@ -395,10 +395,10 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
         </div>
       </div>
 
-      {/* Cached 277-track @talhati Browser */}
+      {/* Cached 277-track Sacred Kirtan Browser */}
       <div className="naad-catalog">
         <div className="naad-catalog__bar">
-          <div className="reader-tabs" role="group" aria-label="Filter Talhati kirtan collection">
+          <div className="reader-tabs" role="group" aria-label="Filter sacred kirtan collection">
             <button
               type="button"
               className={`reader-tab ${scope === 'featured' ? 'is-active' : ''}`}
@@ -428,17 +428,17 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
               {catalogLoading && scope === 'all' && (
                 <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />
               )}
-              <span>Full @talhati Index (277)</span>
+              <span>Full Archive Index (277)</span>
             </button>
           </div>
 
           <div className="reader-search">
             <Search size={14} strokeWidth={1.8} aria-hidden="true" className="reader-search__icon" />
-            <label htmlFor="talhati-search" className="sr-only">
-              Search 277 @talhati kirtans by title, saint, or raga
+            <label htmlFor="naad-catalog-search" className="sr-only">
+              Search 277 sacred kirtans by title, saint, or raga
             </label>
             <input
-              id="talhati-search"
+              id="naad-catalog-search"
               type="search"
               value={searchQuery}
               onChange={(e) => {
@@ -453,7 +453,7 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
           </div>
         </div>
 
-        <div className="naad-track-list" role="listbox" aria-label="Talhati kirtan recordings">
+        <div className="naad-track-list" role="listbox" aria-label="Sacred kirtan recordings">
           {filteredTracks.length === 0 ? (
             <div className="empty-box">
               <p>No kirtans matched &ldquo;{searchQuery}&rdquo;.</p>
