@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Clock, Volume2 } from 'lucide-react';
 import { SITE_CONTENT } from '@/data/landingContent';
 import { ImageSlot } from './ImageSlot';
 
@@ -50,10 +50,19 @@ function getIstClockSnapshot(): IstClockSnapshot {
   return { watchIdx, timeFormatted, progressPct };
 }
 
-export const AshtayamaSection: React.FC = () => {
+interface AshtayamaSectionProps {
+  onListenPrahar?: (praharId: string, raga: string) => Promise<void>;
+  activeListeningPrahar?: string | null;
+}
+
+export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
+  onListenPrahar,
+  activeListeningPrahar,
+}) => {
   const watches = SITE_CONTENT.ashtayama.watches;
   const [clock, setClock] = useState<IstClockSnapshot>(() => getIstClockSnapshot());
   const [selectedIdx, setSelectedIdx] = useState<number>(() => getIstClockSnapshot().watchIdx);
+  const [isStartingAudio, setIsStartingAudio] = useState(false);
 
   useEffect(() => {
     const sync = () => setClock(getIstClockSnapshot());
@@ -201,15 +210,42 @@ export const AshtayamaSection: React.FC = () => {
             </dl>
 
             <div className="watch-folio__actions">
-              <a
-                href={SITE_CONTENT.brand.pathUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--solid"
-              >
-                <span>Read {activeWatch.name} Seva on Path</span>
-                <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
-              </a>
+              <div className="watch-folio__cta-row">
+                <a
+                  href={SITE_CONTENT.brand.pathUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--solid"
+                >
+                  <span>Read {activeWatch.name} Seva</span>
+                  <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+                </a>
+
+                {onListenPrahar && (
+                  <button
+                    type="button"
+                    className={`btn btn--outline ${activeListeningPrahar === activeWatch.id ? 'is-listening' : ''}`}
+                    disabled={isStartingAudio}
+                    aria-busy={isStartingAudio}
+                    onClick={async () => {
+                      if (isStartingAudio) return;
+                      setIsStartingAudio(true);
+                      try {
+                        await onListenPrahar(activeWatch.id, activeWatch.raga);
+                      } finally {
+                        setIsStartingAudio(false);
+                      }
+                    }}
+                  >
+                    {isStartingAudio ? (
+                      <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />
+                    ) : (
+                      <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
+                    )}
+                    <span>Listen {activeWatch.raga.split('/')[0].trim()}</span>
+                  </button>
+                )}
+              </div>
 
               <div className="plate-arrows" role="group" aria-label="Step prahar watches">
                 <button

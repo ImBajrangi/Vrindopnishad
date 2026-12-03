@@ -2,13 +2,16 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Check, ChevronRight, Copy, Search } from 'lucide-react';
 import { type GranthaEntry, SITE_CONTENT } from '@/data/landingContent';
 import type { CachedLandingState } from '@/lib/landingCache';
+import type { NaadPlayerState } from '@/lib/useNaadPlayer';
 import { ImageSlot } from './ImageSlot';
+import { NaadSanctuaryPanel } from './NaadSanctuaryPanel';
 
 interface ScriptureExplorerSectionProps {
   activeScope: CachedLandingState['activeScope'];
   activeGranthaId: string;
   onChangeScope: (scope: CachedLandingState['activeScope']) => void;
   onSelectGrantha: (id: string) => void;
+  naad: NaadPlayerState;
 }
 
 const SCOPE_OPTIONS: { id: CachedLandingState['activeScope']; label: string }[] = [
@@ -23,6 +26,7 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
   activeGranthaId,
   onChangeScope,
   onSelectGrantha,
+  naad,
 }) => {
   const [query, setQuery] = useState('');
   const [verseScale, setVerseScale] = useState<'md' | 'lg'>('md');
@@ -227,6 +231,8 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
             </div>
           </article>
         </div>
+
+        <NaadSanctuaryPanel naad={naad} />
       </div>
     </section>
   );

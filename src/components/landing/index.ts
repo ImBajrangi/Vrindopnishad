@@ -3,6 +3,7 @@ export { SiteHeader } from './SiteHeader';
 export { HeroSection } from './HeroSection';
 export { AshtayamaSection } from './AshtayamaSection';
 export { ScriptureExplorerSection } from './ScriptureExplorerSection';
+export { NaadAudioDock } from './NaadAudioDock';
 export { KrishnaGallerySection } from './KrishnaGallerySection';
 export { EcosystemSection } from './EcosystemSection';
 export { ConnectSection } from './ConnectSection';
