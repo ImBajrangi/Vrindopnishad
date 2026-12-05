@@ -20,7 +20,7 @@ interface NaadSanctuaryPanelProps {
   naad: NaadPlayerState;
 }
 
-type CatalogScope = 'featured' | 'lyrics' | 'all';
+type CatalogScope = 'featured' | 'playable' | 'lyrics';
 
 const PITCH_KEYS: RootPitchKey[] = ['C#', 'D', 'E', 'G#'];
 const SWARA_NAMES = ['Sa', 'Re', 'Ga', 'Ma', 'Pa', 'Dha', 'Ni', "Sa'"];
@@ -97,13 +97,16 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
     const q = searchQuery.trim().toLowerCase();
     let pool = catalog;
     if (scope === 'featured') {
-      pool = catalog.slice(0, 8);
+      pool = catalog.filter((t) => t.embeddable !== false).slice(0, 8);
+    } else if (scope === 'playable') {
+      pool = catalog.filter((t) => t.embeddable !== false);
     } else if (scope === 'lyrics') {
       pool = catalog.filter((t) => t.lines.length > 0);
     }
-    if (!q) return pool.slice(0, scope === 'featured' ? 8 : 60);
+    if (!q) return pool.slice(0, scope === 'featured' ? 8 : 75);
     return catalog
       .filter((t) => {
+        if (scope === 'playable' && t.embeddable === false) return false;
         if (scope === 'lyrics' && t.lines.length === 0) return false;
         return (
           t.title.toLowerCase().includes(q) ||
@@ -113,7 +116,7 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
           t.prahar.toLowerCase().includes(q)
         );
       })
-      .slice(0, 60);
+      .slice(0, 75);
   }, [catalog, scope, searchQuery]);
 
   const progressPct = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
@@ -168,11 +171,11 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
             <div ref={stageContainerRef} className="naad-stage__host" />
             {playbackMode !== 'youtube' && (
               <div className="naad-stage__cover">
-                <span className="naad-stage__badge">
+                <p className="naad-stage__eyebrow">
                   {playbackMode === 'guided'
                     ? `GUIDED ${activeTrack.raga.toUpperCase()} · LIVE`
                     : `${activeTrack.prahar.toUpperCase()} PRAHAR · ${activeTrack.raga.toUpperCase()}`}
-                </span>
+                </p>
                 <p className="naad-stage__cover-title font-sacred" lang="hi">
                   {playbackMode === 'guided' && activeLineIdx >= 0 && activeTrack.lines[activeLineIdx]
                     ? activeTrack.lines[activeLineIdx]
@@ -404,7 +407,19 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
               className={`reader-tab ${scope === 'featured' ? 'is-active' : ''}`}
               onClick={() => void handleScopeSwitch('featured')}
             >
-              8 Prahar Highlights
+              8 Prahar Ready
+            </button>
+            <button
+              type="button"
+              className={`reader-tab ${scope === 'playable' ? 'is-active' : ''}`}
+              disabled={catalogLoading && scope === 'playable'}
+              aria-busy={catalogLoading && scope === 'playable'}
+              onClick={() => void handleScopeSwitch('playable')}
+            >
+              {catalogLoading && scope === 'playable' && (
+                <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />
+              )}
+              <span>Verified Playable Videos (74)</span>
             </button>
             <button
               type="button"
@@ -416,26 +431,14 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
               {catalogLoading && scope === 'lyrics' && (
                 <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />
               )}
-              <span>With Verified Lyrics (131)</span>
-            </button>
-            <button
-              type="button"
-              className={`reader-tab ${scope === 'all' ? 'is-active' : ''}`}
-              disabled={catalogLoading && scope === 'all'}
-              aria-busy={catalogLoading && scope === 'all'}
-              onClick={() => void handleScopeSwitch('all')}
-            >
-              {catalogLoading && scope === 'all' && (
-                <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />
-              )}
-              <span>Full Archive Index (277)</span>
+              <span>With Verified Lyrics (90)</span>
             </button>
           </div>
 
           <div className="reader-search">
             <Search size={14} strokeWidth={1.8} aria-hidden="true" className="reader-search__icon" />
             <label htmlFor="naad-catalog-search" className="sr-only">
-              Search 277 sacred kirtans by title, saint, or raga
+              Search verified sacred kirtans by title, saint, or raga
             </label>
             <input
               id="naad-catalog-search"
@@ -447,7 +450,7 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
                   void loadFullCatalog();
                 }
               }}
-              placeholder="Search 277 kirtans, saints, ragas…"
+              placeholder="Search verified kirtans, saints, ragas…"
               className="reader-search__input"
             />
           </div>
@@ -479,11 +482,9 @@ export const NaadSanctuaryPanel: React.FC<NaadSanctuaryPanelProps> = ({ naad }) 
                     <span className="naad-track-row__meta">
                       {trk.raga} · {trk.prahar} · {formatViews(trk.views)} views ·{' '}
                       {formatTimeClock(trk.durationSec)}
+                      {trk.lines.length > 0 ? ` · ${trk.lines.length} Lines` : ''}
                     </span>
                   </div>
-                  <span className={`naad-track-row__tag ${trk.lines.length > 0 ? 'has-lyrics' : ''}`}>
-                    {trk.lines.length > 0 ? `${trk.lines.length} Lines` : 'Audio'}
-                  </span>
                 </button>
               );
             })

@@ -185,7 +185,7 @@ export function useNaadPlayer(): NaadPlayerState {
 
   const startOrCueYoutube = useCallback(
     async (track: TalhatiTrack) => {
-      if (track.embedDisabled || blockedEmbedIdsRef.current.has(track.id)) {
+      if (track.embedDisabled || track.embeddable === false || blockedEmbedIdsRef.current.has(track.id)) {
         enterGuidedMode(track);
         return;
       }

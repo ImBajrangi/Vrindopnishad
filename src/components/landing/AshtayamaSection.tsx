@@ -143,7 +143,6 @@ export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
         <div className="timetable-strip" role="tablist" aria-label="Eight daily Braj watches">
           {watches.map((watch, idx) => {
             const isSelected = idx === selectedIdx;
-            const isNow = idx === clock.watchIdx;
             const startLabel = watch.timeRange.split('–')[0].trim();
             return (
               <button
@@ -157,7 +156,6 @@ export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
                 <span className="timetable-tab__top">
                   <span className="timetable-tab__num">0{idx + 1}</span>
                   <span className="timetable-tab__name">{watch.name}</span>
-                  {isNow && <span className="live-dot" title="Active IST watch" />}
                 </span>
                 <span className="timetable-tab__time">{startLabel}</span>
               </button>
@@ -175,10 +173,7 @@ export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
             <div className="watch-folio__status">
               <span className="meta-label">{activeWatch.timeRange}</span>
               {isCurrentlyLive ? (
-                <span className="live-pill">
-                  <span className="live-dot" aria-hidden="true" />
-                  <span>Active Now (IST)</span>
-                </span>
+                <span className="meta-label">Live IST Watch</span>
               ) : (
                 <button
                   type="button"

@@ -9,8 +9,13 @@ export interface ImageSlotConfig {
 export interface HeroSlide {
   id: string;
   tag: string;
+  praharId: 'shringar' | 'rajbhog' | 'sandhya' | 'mangala';
+  raga: string;
   title: string;
   subtitle: string;
+  verseLines: [string, string];
+  verseTranslation: string;
+  verseSource: string;
   ctaUrl: string;
   image: ImageSlotConfig;
 }
@@ -218,76 +223,83 @@ export const SITE_CONTENT = {
     ],
     slides: [
       {
-        id: 'slide-1',
-        tag: 'Rasik Padavali',
-        title: 'Kamal Akash Darshan',
-        subtitle: '11,959 authentic Braj padas with native raga & Hindi purport',
-        ctaUrl: 'https://path.vrindopnishad.in/',
+        id: 'slide-cosmic-1',
+        tag: 'Divya Prismatic Darshan',
+        praharId: 'shringar',
+        raga: 'Raga Bilaval',
+        title: 'Divya Cosmic Bansuri',
+        subtitle: 'Sacred Braj poetry, radiant artwork & timeless devotion in one calm sanctuary',
+        verseLines: [
+          'जोई-जोई प्यारो करै सोई मोहि भावै,',
+          'भावै मोहि जोई सोई-सोई करैं प्यारे ॥',
+        ],
+        verseTranslation: 'Whatever pleases my Beloved delights my heart; whatever pleases me, my Beloved lovingly performs.',
+        verseSource: 'Shri Hit Chaurasi · Pad 1',
+        ctaUrl: 'https://bhav.vrindopnishad.in/pad/joi-joi-pyaro-kare-soi-mohi-bhaave-pada-written-by-shri-hita-harivansh-mahaprabhu',
         image: {
-          src: '/images/krishna/krishna-08.webp',
-          alt: KRISHNA_GALLERY[0].alt,
-          objectPosition: 'center 25%',
+          src: '/images/krshn/vrindopnishad-digital-universe.webp',
+          alt: 'Luminous prismatic Shri Krishna in cosmic Vrindavan light — Vrindopnishad',
+          objectPosition: 'center 18%',
         },
       },
       {
-        id: 'slide-2',
-        tag: 'Sanatan Mahagranths',
-        title: 'Divya Prism Bansuri',
-        subtitle: 'Shrimad Bhagavatam, Valmiki Ramayana & Gita chapters in Laila clarity',
-        ctaUrl: 'https://path.vrindopnishad.in/',
+        id: 'slide-darshan-2',
+        tag: 'Radhavallabh Darshan',
+        praharId: 'rajbhog',
+        raga: 'Raga Sarang',
+        title: 'Peacock Feather Altar',
+        subtitle: 'Live Vrindavan temple darshan synced with seasonal raga & astayama',
+        verseLines: [
+          'अति अनूपम अनुराग परस्पर,',
+          'सुनि अभूत भूतल पर जोरी ॥',
+        ],
+        verseTranslation: 'Incomparable mutual love; never before seen or heard on earth is such a sacred pair.',
+        verseSource: 'Shri Hit Chaurasi · Pad 3',
+        ctaUrl: 'https://bhav.vrindopnishad.in/?tab=padavali',
         image: {
-          src: '/images/krishna/krishna-05.webp',
-          alt: KRISHNA_GALLERY[1].alt,
-          objectPosition: 'center 22%',
+          src: '/images/path/darshan-radhavallabh-peacock.webp',
+          alt: 'Shri Radhavallabh Lal peacock feather darshan at Vrindavan',
+          objectPosition: 'center 24%',
         },
       },
       {
-        id: 'slide-3',
-        tag: 'Ashtayama Seva',
-        title: 'Arunodaya Darshan',
-        subtitle: 'Time-synced Vrindavan Panchang watches from Mangala to Shayana',
+        id: 'slide-shringar-3',
+        tag: 'Mayur Mukut Shringar',
+        praharId: 'mangala',
+        raga: 'Raga Vibhas',
+        title: 'Shri Radha Raman Ji',
+        subtitle: 'Sacred temple iconography paired with authentic Rasik Vani & Ragavidya',
+        verseLines: [
+          'नित्य नव वृन्दावन रस सार,',
+          'सकल शास्त्र सिन्धु को आधार ॥',
+        ],
+        verseTranslation: 'Ever-fresh nectar of Vrindavan rasa — the silent living essence behind every sacred text.',
+        verseSource: 'Vrindopnishad Rasik Tradition',
         ctaUrl: 'https://path.vrindopnishad.in/',
         image: {
-          src: '/images/krishna/krishna-04.webp',
-          alt: KRISHNA_GALLERY[6].alt,
+          src: '/images/path/darshan-mayur-mukut.webp',
+          alt: 'Shri Radha Raman Lal Mayur Mukut Shringar darshan in royal sapphire silks',
           objectPosition: 'center 26%',
         },
       },
       {
-        id: 'slide-4',
-        tag: 'Nitya Stotra Path',
-        title: 'Venu Naad Ras',
-        subtitle: 'Sanskrit & Braj invocations with word-by-word Shabdarth study',
-        ctaUrl: 'https://path.vrindopnishad.in/',
+        id: 'slide-phool-4',
+        tag: 'Phoolbangla Nikunj',
+        praharId: 'sandhya',
+        raga: 'Raga Yaman Kalyan',
+        title: 'Pushpa Nikunj Pavilion',
+        subtitle: 'Evening floral pavilions, sankirtan audio & Braj tirtha stories',
+        verseLines: [
+          'लग रही आस करूँ व्रज वास,',
+          'तरहटी गोवर्धन की मैं ॥',
+        ],
+        verseTranslation: 'A quiet longing remains in my heart: to dwell beneath the kadamba groves at the foothills of Govardhan.',
+        verseSource: 'Ghasiram Ji · Braj Vani',
+        ctaUrl: 'https://bhav.vrindopnishad.in/',
         image: {
-          src: '/images/krishna/krishna-09.webp',
-          alt: KRISHNA_GALLERY[2].alt,
-          objectPosition: 'center 22%',
-        },
-      },
-      {
-        id: 'slide-5',
-        tag: 'Braj Saints Archive',
-        title: 'Swarna Halo & Mayur',
-        subtitle: 'Biographies & vani of 131 Vrindavan Rasik Acharyas',
-        ctaUrl: 'https://path.vrindopnishad.in/',
-        image: {
-          src: '/images/krishna/krishna-12.webp',
-          alt: KRISHNA_GALLERY[3].alt,
-          objectPosition: 'center center',
-          fit: 'contain',
-        },
-      },
-      {
-        id: 'slide-6',
-        tag: 'Chitra Vrinda',
-        title: 'Vrindavan Upavan',
-        subtitle: 'Private curated devotional illustrations stamped for Vrindopnishad',
-        ctaUrl: 'https://pic.vrindopnishad.in/',
-        image: {
-          src: '/images/krishna/krishna-14.webp',
-          alt: KRISHNA_GALLERY[5].alt,
-          objectPosition: 'center 22%',
+          src: '/images/path/darshan-phoolbangla.webp',
+          alt: 'Vrindavan purple and white flower Phoolbangla darshan pavilion',
+          objectPosition: 'center 72%',
         },
       },
     ] as HeroSlide[],

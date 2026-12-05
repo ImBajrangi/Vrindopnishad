@@ -35,11 +35,7 @@ export const EcosystemSection: React.FC = () => {
                   <div className="directory-cell__head">
                     <span className="meta-label">{project.category}</span>
                     <div className="directory-cell__num">
-                      {project.badge ? (
-                        <span className="flagship-tag">{project.badge}</span>
-                      ) : (
-                        <span>0{idx + 1}</span>
-                      )}
+                      <span>0{idx + 1}</span>
                       <ArrowUpRight size={16} strokeWidth={1.8} className="directory-cell__arrow" aria-hidden="true" />
                     </div>
                   </div>

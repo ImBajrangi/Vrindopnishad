@@ -45,7 +45,10 @@ export const App: React.FC = () => {
       <SiteHeader />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection
+          onListenPrahar={naad.playPrahar}
+          activeListeningPrahar={naad.dockVisible ? naad.activeTrack.prahar : null}
+        />
         <EcosystemSection />
         <KrishnaGallerySection />
         <AshtayamaSection

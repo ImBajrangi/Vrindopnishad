@@ -1,155 +1,177 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Volume2 } from 'lucide-react';
 import { SITE_CONTENT } from '@/data/landingContent';
+import type { TalhatiTrack } from '@/data/naadFeatured';
 import { ImageSlot } from './ImageSlot';
 
-const SLIDE_MS = 5200;
+interface HeroSectionProps {
+  onListenPrahar?: (praharId: TalhatiTrack['prahar']) => void | Promise<void>;
+  activeListeningPrahar?: TalhatiTrack['prahar'] | null;
+}
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onListenPrahar,
+  activeListeningPrahar = null,
+}) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [busySource, setBusySource] = useState<'slide' | 'stage' | null>(null);
+
   const slides = SITE_CONTENT.hero.slides;
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const current = slides[activeIndex] ?? slides[0];
 
-  const activeSlide = slides[slideIndex] ?? slides[0];
+  const handleListen = async (
+    praharId: TalhatiTrack['prahar'],
+    source: 'slide' | 'stage',
+  ) => {
+    if (busySource) return;
+    setBusySource(source);
+    try {
+      await Promise.resolve(onListenPrahar?.(praharId));
+      await new Promise((resolve) => window.setTimeout(resolve, 160));
+    } finally {
+      setBusySource(null);
+    }
+  };
 
-  const stepSlide = useCallback(
-    (delta: number) => {
-      setSlideIndex((prev) => (prev + delta + slides.length) % slides.length);
-    },
-    [slides.length]
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (paused) return;
-
-    const timer = window.setInterval(() => {
-      stepSlide(1);
-    }, SLIDE_MS);
-
-    return () => window.clearInterval(timer);
-  }, [paused, stepSlide]);
+  const isCurrentPlaying = activeListeningPrahar === current.praharId;
+  const [leadTitle, accentTitle] = SITE_CONTENT.hero.headline.split('. ');
 
   return (
-    <section id="top" className="hero-editorial-band" aria-label="Vrindopnishad flagship introduction">
-      {/* Silent artwork preload */}
-      <div className="sr-only" aria-hidden="true">
-        {slides.map((s) => (
-          <img key={s.id} src={s.image.src} alt="" />
-        ))}
-      </div>
+    <section
+      id="top"
+      className="hero-sanctuary"
+      aria-label="Vrindopnishad Digital Sanctuary"
+    >
+      <div className="container hero-sanctuary__inner">
+        <div className="hero-sanctuary__intro">
+          <h1 className="hero-sanctuary__title">
+            <span>{accentTitle ? `${leadTitle}. ` : SITE_CONTENT.hero.headline}</span>
+            {accentTitle && (
+              <span className="hero-sanctuary__accent">{accentTitle}</span>
+            )}
+          </h1>
 
-      <div className="container">
-        <div className="hero-masthead-copy">
-          <div className="hero-masthead-main">
-            <span className="kicker">VRINDOPNISHAD / PATH.VRINDOPNISHAD.IN</span>
-            <h1 className="hero-display-title">Where Braj poetry &amp; living devotion meet.</h1>
-          </div>
+          <p className="hero-sanctuary__lead">{SITE_CONTENT.hero.description}</p>
 
-          <div className="hero-masthead-aside">
-            <p className="hero-sacred-motto font-sacred" lang="hi">
-              नित्य नव वृन्दावन रस
-            </p>
-            <a href="#ashtayama" className="hero-live-badge">
-              <span className="live-dot" aria-hidden="true" />
-              <span>Live IST Ashtayama Seva</span>
-              <ArrowDown size={13} strokeWidth={2} aria-hidden="true" />
+          <div className="hero-sanctuary__actions">
+            <a
+              href={SITE_CONTENT.brand.pathUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--solid"
+            >
+              <span>{SITE_CONTENT.hero.primaryCta}</span>
+              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
             </a>
+
+            <button
+              type="button"
+              className={`btn btn--outline${isCurrentPlaying ? ' is-active-audio' : ''}`}
+              onClick={() => void handleListen(current.praharId, 'slide')}
+              aria-busy={busySource === 'slide'}
+              disabled={busySource !== null}
+            >
+              {busySource === 'slide' ? (
+                <span className="btn-spinner" aria-hidden="true" />
+              ) : (
+                <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
+              )}
+              <span>{isCurrentPlaying ? `Playing ${current.raga}` : `Listen ${current.raga}`}</span>
+            </button>
           </div>
         </div>
 
-        <div className="hero-spread">
-          <div className="hero-spread__left">
-            <div className="hero-spread__body">
-              <p className="hero-lead">{SITE_CONTENT.hero.description}</p>
-
-              <div className="hero-cta-row">
-                <a
-                  href={SITE_CONTENT.brand.pathUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn--solid"
-                >
-                  <span>{SITE_CONTENT.hero.primaryCta}</span>
-                  <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
-                </a>
-                <a href="#ecosystem" className="btn btn--outline">
-                  <span>{SITE_CONTENT.hero.secondaryCta}</span>
-                  <ArrowDown size={15} strokeWidth={1.8} aria-hidden="true" />
-                </a>
-              </div>
+        <div className="hero-bento">
+          <article className="hero-stage" aria-live="polite">
+            <div className="hero-stage__media">
+              <ImageSlot
+                slot={current.image}
+                className="hero-stage__img"
+                eager
+                hideLabel
+              />
             </div>
 
-            <dl className="hero-facts">
-              {SITE_CONTENT.hero.metrics.map((metric) => (
-                <div key={metric.label} className="hero-fact">
-                  <dt className="hero-fact__val">{metric.value}</dt>
-                  <dd className="hero-fact__lbl">{metric.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div
-            className="hero-spread__right"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocusCapture={() => setPaused(true)}
-            onBlurCapture={() => setPaused(false)}
-          >
-            <figure className="gallery-plate">
-              <div className="gallery-plate__frame">
-                <ImageSlot slot={activeSlide.image} variant="neutral" eager />
+            <div className="hero-stage__footer">
+              <div className="hero-stage__poetry">
+                <p className="hero-stage__meta">
+                  <span className="hero-stage__tag">{current.tag}</span>
+                  <span>{`${current.verseSource} · ${current.raga}`}</span>
+                </p>
+                <blockquote className="hero-stage__verse font-sacred" lang="hi">
+                  {current.verseLines.map((line) => (
+                    <span key={line} className="hero-stage__verse-line">
+                      {line}
+                    </span>
+                  ))}
+                </blockquote>
               </div>
 
-              <figcaption className="gallery-plate__caption">
-                <div className="gallery-plate__meta">
-                  <span className="kicker kicker--tilak">{activeSlide.tag}</span>
-                  <h2 className="gallery-plate__title">{activeSlide.title}</h2>
-                  <p className="gallery-plate__sub">{activeSlide.subtitle}</p>
-                </div>
+              <div className="hero-stage__controls">
+                <a
+                  href={current.ctaUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--outline btn--sm"
+                >
+                  <span>Read Pad</span>
+                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                </a>
 
-                <div className="gallery-plate__controls">
-                  <div className="plate-dots" role="tablist" aria-label="Select highlight artwork">
-                    {slides.map((s, idx) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === slideIndex}
-                        aria-label={`Show ${s.title}`}
-                        onClick={() => setSlideIndex(idx)}
-                        className={`plate-dot ${idx === slideIndex ? 'is-active' : ''}`}
-                      />
-                    ))}
-                  </div>
-                  <span className="plate-index">
-                    {String(slideIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                <button
+                  type="button"
+                  className={`icon-btn${isCurrentPlaying ? ' is-playing' : ''}`}
+                  onClick={() => void handleListen(current.praharId, 'stage')}
+                  aria-label={`Play ${current.raga} for ${current.title}`}
+                  aria-busy={busySource === 'stage'}
+                  disabled={busySource !== null}
+                >
+                  {busySource === 'stage' ? (
+                    <span className="btn-spinner" aria-hidden="true" />
+                  ) : (
+                    <Volume2 size={17} strokeWidth={1.9} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div className="hero-mosaic" role="tablist" aria-label="Featured Vrindopnishad darshans">
+            {slides.map((slide, idx) => {
+              const selected = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-label={`Spotlight ${slide.title} (${slide.tag})`}
+                  className={`hero-tile${selected ? ' is-active' : ''}`}
+                  onClick={() => setActiveIndex(idx)}
+                >
+                  <span className="hero-tile__thumb">
+                    <ImageSlot
+                      slot={slide.image}
+                      className="hero-tile__img"
+                      eager
+                      hideLabel
+                    />
                   </span>
-                  <div className="plate-arrows" role="group" aria-label="Slide controls">
-                    <button
-                      type="button"
-                      className="icon-btn icon-btn--sm"
-                      onClick={() => stepSlide(-1)}
-                      aria-label="Previous highlight"
-                    >
-                      <ChevronLeft size={16} strokeWidth={1.9} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="icon-btn icon-btn--sm"
-                      onClick={() => stepSlide(1)}
-                      aria-label="Next highlight"
-                    >
-                      <ChevronRight size={16} strokeWidth={1.9} aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </figcaption>
-            </figure>
+                  <span className="hero-tile__title">{slide.title}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
+
+        <dl className="hero-whisper-stats" aria-label="Platform highlights">
+          {SITE_CONTENT.hero.metrics.map((m) => (
+            <div key={m.label} className="hero-whisper-stat">
+              <dt className="hero-whisper-stat__val">{m.value}</dt>
+              <dd className="hero-whisper-stat__lbl">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -5,10 +5,13 @@ recordings with canonical Devanagari Padavali lyrics, Ragas, and purports from
 /Users/sakhi/code/vrindopnisad/public/data/granthas/*.json.
 """
 
+import concurrent.futures
 import glob
 import json
 import os
 import re
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -16,7 +19,7 @@ XLSX_PATH = "/Users/sakhi/Documents/Codex/2026-12-03/can-you-please-get-me-all/o
 GRANTHAS_GLOB = "/Users/sakhi/code/vrindopnisad/public/data/granthas/*.json"
 OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public", "data", "talhati-kirtans.json")
 
-# Verified author-guarded manual pairs where spelling differs significantly between YT & manuscript
+# Verified canonical pada pairs (only checked against real canonical verse mukhda; zero biographies)
 EXACT_ID_OVERRIDES = {
     "vdGEWUxf0OA": "mohi-to-bharoso-hai-tiharo-ri-kishori-radhe-prem-ras-madira-jagadguru-shri-kripaluji.",
     "ONbb_EtXX8c": "preeti-ki-reeti-rangeelo-hi-jaane-shri-hita-harivansh-mahaprabhu-hit-chaturasi-41",
@@ -35,6 +38,14 @@ EXACT_ID_OVERRIDES = {
     "ALFQw3ZIcNI": "sajni-ri-gao-mangal-char-sajni-gao-mangal-char",
     "dAZkFmZ-PGM": "jugal-bihari-dijiye-srivrindavan-vaas-shri-lalit-kishori-abhilash-madhuri-vinay-shringar-shatak-9",
     "abR90nsBBIY": "dhare-tedi-paag-tedi-chandrika",
+    "APkKAj-uc-o": "humare-mai-shyama-ju-ko-raj",
+    "J7gcSQCWtks": "lg-rhi-aas-kru-brjvas-trhti-govrdhn-ki-men",
+    "_0tmzPGR-fA": "shri-giriraj-bas-men-paoon-brj-tj-baikunth-n-jaoo",
+    "KA7GDTyISIQ": "pragatyo-sab-vraj-ko-singaar-shri-paramanand-das-ji",
+    "I0_eVFlZseg": "bhn-subhdra-rakhi-bandht-bl-aru-shri-gopal-ke",
+    "7KNzWYGVE5Y": "jay-radhe-jay-krishn-jay-vrindavan-shri-kripalu-ji-maharaj-braj-ras-madhuri-191",
+    "cNoge0zBIgg": "sharanagati-ke-6-lakshana",
+    "e1UEMMTvPvI": "tuv-mukh-chnd-chkor-ye-naina",
 }
 
 
@@ -203,7 +214,7 @@ def load_grantha_index():
             chapter = str(p.get("chapterName") or "")
             title_dev = str(p.get("titleDevanagari") or "")
             # Skip prose biographies/histories so poetic kirtans never match essays
-            if any(bad in chapter or bad in title_dev for bad in ("जीवनी", "परिचय", "प्रसंग")):
+            if any(bad in chapter or bad in title_dev for bad in ("जीवनी", "परिचय", "प्रसंग", "रसिक संत")):
                 continue
             verses = p.get("verses") or []
             raw_blocks = []
@@ -227,6 +238,8 @@ def load_grantha_index():
             lines = split_poetic_lines(raw_blocks)
             if not lines:
                 continue
+            # Strip trailing author/grantha suffix from canonical title so substring matches never collide on author names
+            mukhda_only = re.split(r"\s+[-–—]\s+", title_dev, maxsplit=1)[0]
             rec = {
                 "id": pid,
                 "titleDevanagari": title_dev,
@@ -236,7 +249,7 @@ def load_grantha_index():
                 "rag": p.get("rag", ""),
                 "lines": lines,
                 "purport": " ".join(meanings_en[:2]) if meanings_en else (" ".join(meanings_hi[:1]) if meanings_hi else ""),
-                "skTitle": skel(title_dev),
+                "skMukhda": skel(mukhda_only),
                 "skFirst": skel(lines[0]),
             }
             if pid and pid not in by_id:
@@ -267,28 +280,31 @@ def main():
 
         if not rec:
             parts = [p.strip() for p in re.split(r"[|।]+", raw_title) if re.search(r"[\u0900-\u097F]", p)]
+            author_stops = (
+                "तलहटी", "इंद्रेश", "इन्द्रेश", "राग", "अष्टकम", "चरित्र", "सूरदास",
+                "मीरा", "कबीर", "तुलसी", "हरिवंश", "व्यास", "नागरीदास", "परमानंद", "कृपालु",
+                "ध्रुवदास", "रसखान", "नंददास", "स्वामी", "महाप्रभु", "रसिक", "संत",
+            )
             q_cands = [
                 p
                 for p in parts
-                if not any(b in p for b in ("तलहटी", "इंद्रेश", "इन्द्रेश", "राग", "अष्टकम", "चरित्र"))
+                if not any(b in p for b in author_stops)
             ]
-            # Check if video title mentions an author token to avoid cross-author collisions
             title_skel = skel(raw_title)
-            for q in q_cands[:2]:
-                sq = skel(q)
-                if len(sq) < 10:
-                    continue
-                key = sq[:15]
-                candidates = [c for c in corpus if key in c["skFirst"] or key in c["skTitle"]]
-                if not candidates:
-                    continue
-                # Prefer matching author if mentioned
-                author_hit = next(
-                    (c for c in candidates if c["author"] and skel(c["author"].split()[-1])[:4] in title_skel),
-                    None,
-                )
-                rec = author_hit or candidates[0]
-                break
+            if q_cands:
+                sq = skel(q_cands[0])
+                if len(sq) >= 12:
+                    key = sq[:15]
+                    candidates = [
+                        c for c in corpus
+                        if key in c["skFirst"] or key in c["skMukhda"]
+                    ]
+                    if candidates:
+                        author_hit = next(
+                            (c for c in candidates if c["author"] and skel(c["author"].split()[-1])[:4] in title_skel),
+                            None,
+                        )
+                        rec = author_hit or candidates[0]
 
         hindi_title = clean_display_title(raw_title)
         raga = infer_raga(raw_title, rec["rag"] if rec else "")
@@ -325,17 +341,50 @@ def main():
                 "padId": rec["id"] if rec else None,
                 "lines": lines,
                 "purport": purport,
+                "embeddable": False,
+                "linkValid": False,
             }
         )
 
-    # Sort popular + lyric-matched first while keeping all 277 searchable
-    output.sort(key=lambda x: (1 if x["lines"] else 0, x["views"]), reverse=True)
+    def verify_link(item):
+        vid = item["id"]
+        oe_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
+        try:
+            req = urllib.request.Request(oe_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                if r.status == 200:
+                    item["embeddable"] = True
+                    item["linkValid"] = True
+                    return
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                # Private embed restriction (check watch page thumbnail still exists)
+                try:
+                    with urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", timeout=5) as tr:
+                        item["linkValid"] = tr.status == 200
+                except Exception:
+                    item["linkValid"] = False
+                return
+        except Exception:
+            pass
+        item["embeddable"] = False
+        item["linkValid"] = False
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+        list(ex.map(verify_link, output))
+
+    # Drop completely dead links if any, and prioritize Verified Playable (embeddable) + Matched Lyrics first
+    valid_output = [x for x in output if x["linkValid"]]
+    valid_output.sort(key=lambda x: (1 if x["embeddable"] else 0, 1 if x["lines"] else 0, x["views"]), reverse=True)
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(valid_output, f, ensure_ascii=False, separators=(",", ":"))
 
     kb = os.path.getsize(OUT_PATH) / 1024
-    print(f"Wrote {len(output)} Talhati tracks ({matched_count} with full verified Devanagari lyrics) -> {OUT_PATH} ({kb:.1f} KB)")
+    emb_count = sum(1 for x in valid_output if x["embeddable"])
+    emb_lyrics = sum(1 for x in valid_output if x["embeddable"] and x["lines"])
+    lyr_count = sum(1 for x in valid_output if x["lines"])
+    print(f"Wrote {len(valid_output)} valid links ({emb_count} embeddable, {emb_lyrics} embeddable+lyrics, {lyr_count} total with lyrics) -> {OUT_PATH} ({kb:.1f} KB)")
 
 
 if __name__ == "__main__":

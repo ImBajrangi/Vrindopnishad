@@ -1,6 +1,6 @@
 import { NAAD_FEATURED_TRACKS, type PraharKey, type TalhatiTrack } from '@/data/naadFeatured';
 
-const CACHE_KEY = 'vrindopnishad_talhati_catalog_v1';
+const CACHE_KEY = 'vrindopnishad_naad_catalog_v2';
 const CACHE_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
 let memoryCache: TalhatiTrack[] | null = null;
@@ -13,7 +13,8 @@ export function getFeaturedTracks(): TalhatiTrack[] {
 export function findTrackForPrahar(tracks: TalhatiTrack[], prahar: string): TalhatiTrack {
   const key = prahar as PraharKey;
   return (
-    tracks.find((t) => t.prahar === key && t.lines.length > 0) ??
+    tracks.find((t) => t.prahar === key && t.embeddable !== false && !t.embedDisabled && t.lines.length > 0) ??
+    tracks.find((t) => t.prahar === key && t.embeddable !== false && !t.embedDisabled) ??
     NAAD_FEATURED_TRACKS.find((t) => t.prahar === key) ??
     tracks[0] ??
     NAAD_FEATURED_TRACKS[0]
