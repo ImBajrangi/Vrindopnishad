@@ -2,10 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { KRISHNA_GALLERY } from '@/data/landingContent';
 import { ImageSlot } from './ImageSlot';
+import { MotionRoll, MotionStage, triggerM3Ripple } from './MotionPrimitives';
 
 export const KrishnaGallerySection: React.FC = () => {
   const [showAll, setShowAll] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [lightboxDir, setLightboxDir] = useState<1 | -1>(1);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const featuredItems = KRISHNA_GALLERY.slice(0, 5);
@@ -22,10 +24,12 @@ export const KrishnaGallerySection: React.FC = () => {
       if (e.key === 'Escape') {
         setLightboxIdx(null);
       } else if (e.key === 'ArrowRight') {
+        setLightboxDir(1);
         setLightboxIdx((prev) =>
           prev === null ? null : (prev + 1) % KRISHNA_GALLERY.length
         );
       } else if (e.key === 'ArrowLeft') {
+        setLightboxDir(-1);
         setLightboxIdx((prev) =>
           prev === null
             ? null
@@ -57,9 +61,14 @@ export const KrishnaGallerySection: React.FC = () => {
             <button
               type="button"
               className="btn btn--outline btn--sm"
+              onPointerDown={triggerM3Ripple}
               onClick={() => setShowAll((prev) => !prev)}
             >
-              {showAll ? 'Show Salon Highlights (5)' : `View All ${KRISHNA_GALLERY.length} Plates`}
+              <MotionRoll valueKey={showAll ? 'all' : 'salon'} direction={showAll ? 1 : -1}>
+                <span>
+                  {showAll ? 'Show Salon Highlights (5)' : `View All ${KRISHNA_GALLERY.length} Plates`}
+                </span>
+              </MotionRoll>
             </button>
             <a
               href="https://pic.vrindopnishad.in/"
@@ -177,7 +186,9 @@ export const KrishnaGallerySection: React.FC = () => {
             </div>
 
             <div className="lightbox-canvas">
-              <img src={activeArt.src} alt={activeArt.alt} className="lightbox-img" />
+              <MotionStage stageKey={activeArt.id} direction={lightboxDir} className="lightbox-stage">
+                <img src={activeArt.src} alt={activeArt.alt} className="lightbox-img" />
+              </MotionStage>
             </div>
 
             <div className="lightbox-strip" role="listbox" aria-label="Jump to plate">
@@ -188,7 +199,12 @@ export const KrishnaGallerySection: React.FC = () => {
                   role="option"
                   aria-selected={idx === lightboxIdx}
                   aria-label={art.title}
-                  onClick={() => setLightboxIdx(idx)}
+                  onClick={() => {
+                    if (lightboxIdx !== null) {
+                      setLightboxDir(idx >= lightboxIdx ? 1 : -1);
+                    }
+                    setLightboxIdx(idx);
+                  }}
                   className={`lightbox-thumb ${idx === lightboxIdx ? 'is-active' : ''}`}
                 >
                   <img src={art.src} alt="" />
@@ -200,13 +216,15 @@ export const KrishnaGallerySection: React.FC = () => {
               <button
                 type="button"
                 className="btn btn--outline-dark btn--sm"
-                onClick={() =>
+                onPointerDown={triggerM3Ripple}
+                onClick={() => {
+                  setLightboxDir(-1);
                   setLightboxIdx((prev) =>
                     prev === null
                       ? null
                       : (prev - 1 + KRISHNA_GALLERY.length) % KRISHNA_GALLERY.length
-                  )
-                }
+                  );
+                }}
               >
                 <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
                 <span>Previous</span>
@@ -219,11 +237,13 @@ export const KrishnaGallerySection: React.FC = () => {
               <button
                 type="button"
                 className="btn btn--outline-dark btn--sm"
-                onClick={() =>
+                onPointerDown={triggerM3Ripple}
+                onClick={() => {
+                  setLightboxDir(1);
                   setLightboxIdx((prev) =>
                     prev === null ? null : (prev + 1) % KRISHNA_GALLERY.length
-                  )
-                }
+                  );
+                }}
               >
                 <span>Next</span>
                 <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />

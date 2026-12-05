@@ -2,16 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Check, ChevronRight, Copy, Search } from 'lucide-react';
 import { type GranthaEntry, SITE_CONTENT } from '@/data/landingContent';
 import type { CachedLandingState } from '@/lib/landingCache';
-import type { NaadPlayerState } from '@/lib/useNaadPlayer';
 import { ImageSlot } from './ImageSlot';
-import { NaadSanctuaryPanel } from './NaadSanctuaryPanel';
+import { MotionRoll, MotionStage, triggerM3Ripple } from './MotionPrimitives';
 
 interface ScriptureExplorerSectionProps {
   activeScope: CachedLandingState['activeScope'];
   activeGranthaId: string;
   onChangeScope: (scope: CachedLandingState['activeScope']) => void;
   onSelectGrantha: (id: string) => void;
-  naad: NaadPlayerState;
 }
 
 const SCOPE_OPTIONS: { id: CachedLandingState['activeScope']; label: string }[] = [
@@ -26,23 +24,31 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
   activeGranthaId,
   onChangeScope,
   onSelectGrantha,
-  naad,
 }) => {
   const [query, setQuery] = useState('');
   const [verseScale, setVerseScale] = useState<'md' | 'lg'>('md');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [entryDir, setEntryDir] = useState<1 | -1>(1);
 
   const handleCopyVerse = async (entry: GranthaEntry) => {
     const text = `${entry.sampleVerse}\n\n${entry.transliteration}\n— ${entry.title} (${entry.author}) · ${entry.pathUrl}`;
     try {
       await navigator.clipboard?.writeText(text);
-      setCopiedId(entry.id);
-      window.setTimeout(() => {
-        setCopiedId((prev) => (prev === entry.id ? null : prev));
-      }, 2200);
     } catch {
-      // Clipboard blocked in non-HTTPS contexts
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand?.('copy');
+      document.body.removeChild(ta);
     }
+    setCopiedId(entry.id);
+    window.setTimeout(() => {
+      setCopiedId((prev) => (prev === entry.id ? null : prev));
+    }, 2200);
   };
 
   const filteredEntries = useMemo(() => {
@@ -64,6 +70,12 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
     filteredEntries.find((e) => e.id === activeGranthaId) ??
     filteredEntries[0] ??
     SITE_CONTENT.granthas.entries[0];
+
+  const handleSelectRow = (id: string, idx: number) => {
+    const currentIdx = filteredEntries.findIndex((e) => e.id === activeEntry.id);
+    setEntryDir(idx >= currentIdx ? 1 : -1);
+    onSelectGrantha(id);
+  };
 
   return (
     <section
@@ -130,7 +142,7 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
                 </button>
               </div>
             ) : (
-              filteredEntries.map((item) => {
+              filteredEntries.map((item, idx) => {
                 const isSelected = item.id === activeEntry.id;
                 return (
                   <button
@@ -138,7 +150,8 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
                     type="button"
                     role="option"
                     aria-selected={isSelected}
-                    onClick={() => onSelectGrantha(item.id)}
+                    onPointerDown={triggerM3Ripple}
+                    onClick={() => handleSelectRow(item.id, idx)}
                     className={`index-row ${isSelected ? 'is-active' : ''}`}
                   >
                     <div className="index-row__top">
@@ -162,61 +175,78 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
 
           <article className="folio-sheet" aria-live="polite">
             <div className="folio-sheet__head">
-              <div className="folio-sheet__thumb">
-                <ImageSlot slot={activeEntry.image} variant="neutral" />
-              </div>
-              <div className="folio-sheet__meta">
-                <span className="meta-label">{activeEntry.ragaOrMeter}</span>
-                <h3 className="folio-sheet__hi font-sacred" lang="hi">
-                  {activeEntry.hindiTitle}
-                </h3>
-                <p className="folio-sheet__author">
-                  {activeEntry.title} · {activeEntry.author}
-                </p>
-              </div>
-              <div className="folio-sheet__tools">
+              <MotionStage stageKey={activeEntry.id} direction={entryDir} className="folio-sheet__head-stage">
+                <div className="folio-sheet__head-inner">
+                  <div className="folio-sheet__thumb">
+                    <ImageSlot slot={activeEntry.image} variant="neutral" />
+                  </div>
+                  <div className="folio-sheet__meta">
+                    <span className="meta-label">{activeEntry.ragaOrMeter}</span>
+                    <h3 className="folio-sheet__hi font-sacred" lang="hi">
+                      {activeEntry.hindiTitle}
+                    </h3>
+                    <p className="folio-sheet__author">
+                      {activeEntry.title} · {activeEntry.author}
+                    </p>
+                  </div>
+                </div>
+              </MotionStage>
+
+              <div className="folio-sheet__tools m3-tool-group" role="group" aria-label="Verse reading controls">
                 <button
                   type="button"
-                  className="tool-chip"
+                  className="tool-chip m3-tool-btn"
+                  onPointerDown={triggerM3Ripple}
                   onClick={() => setVerseScale((prev) => (prev === 'md' ? 'lg' : 'md'))}
                   aria-pressed={verseScale === 'lg'}
                   aria-label="Toggle Devanagari verse text size"
                 >
-                  {verseScale === 'lg' ? 'A-' : 'A+'}
+                  <MotionRoll valueKey={verseScale} direction={verseScale === 'lg' ? 1 : -1}>
+                    <span>{verseScale === 'lg' ? 'A-' : 'A+'}</span>
+                  </MotionRoll>
                 </button>
                 <button
                   type="button"
-                  className="tool-chip"
+                  className={`tool-chip m3-tool-btn${copiedId === activeEntry.id ? ' is-copied' : ''}`}
+                  onPointerDown={triggerM3Ripple}
                   onClick={() => handleCopyVerse(activeEntry)}
                 >
-                  {copiedId === activeEntry.id ? (
-                    <>
-                      <Check size={13} strokeWidth={2.2} aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} strokeWidth={1.9} aria-hidden="true" />
-                      <span>Copy Shloka</span>
-                    </>
-                  )}
+                  <MotionRoll valueKey={copiedId === activeEntry.id ? `ok-${activeEntry.id}` : 'copy'} direction={1}>
+                    <span className="m3-inline-label">
+                      {copiedId === activeEntry.id ? (
+                        <>
+                          <Check size={14} strokeWidth={2.2} aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={14} strokeWidth={1.9} aria-hidden="true" />
+                          <span>Copy Shloka</span>
+                        </>
+                      )}
+                    </span>
+                  </MotionRoll>
                 </button>
               </div>
             </div>
 
-            <blockquote
-              className={`folio-sheet__verse font-sacred ${
-                verseScale === 'lg' ? 'folio-sheet__verse--lg' : ''
-              }`}
-              lang="hi"
-            >
-              {activeEntry.sampleVerse}
-            </blockquote>
+            <MotionStage stageKey={activeEntry.id} direction={entryDir} className="folio-sheet__body-stage">
+              <div className="folio-sheet__body-inner">
+                <blockquote
+                  className={`folio-sheet__verse font-sacred ${
+                    verseScale === 'lg' ? 'folio-sheet__verse--lg' : ''
+                  }`}
+                  lang="hi"
+                >
+                  {activeEntry.sampleVerse}
+                </blockquote>
 
-            <div className="folio-sheet__purport">
-              <span className="kicker">Bhavarth / Essence</span>
-              <p>{activeEntry.purport}</p>
-            </div>
+                <div className="folio-sheet__purport">
+                  <span className="kicker">Bhavarth / Essence</span>
+                  <p>{activeEntry.purport}</p>
+                </div>
+              </div>
+            </MotionStage>
 
             <div className="folio-sheet__foot">
               <a
@@ -224,15 +254,16 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn--solid"
+                onPointerDown={triggerM3Ripple}
               >
-                <span>Open Full {activeEntry.title} on Path</span>
-                <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
+                <MotionRoll valueKey={activeEntry.id} direction={entryDir}>
+                  <span>Open Full {activeEntry.title} on Path</span>
+                </MotionRoll>
+                <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </a>
             </div>
           </article>
         </div>
-
-        <NaadSanctuaryPanel naad={naad} />
       </div>
     </section>
   );

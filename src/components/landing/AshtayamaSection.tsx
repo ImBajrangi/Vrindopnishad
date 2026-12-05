@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Clock, Volume2 } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
 import { SITE_CONTENT } from '@/data/landingContent';
 import { ImageSlot } from './ImageSlot';
+import { MotionRoll, MotionStage, triggerM3Ripple } from './MotionPrimitives';
 
 interface IstClockSnapshot {
   watchIdx: number;
@@ -50,19 +51,11 @@ function getIstClockSnapshot(): IstClockSnapshot {
   return { watchIdx, timeFormatted, progressPct };
 }
 
-interface AshtayamaSectionProps {
-  onListenPrahar?: (praharId: string, raga: string) => Promise<void>;
-  activeListeningPrahar?: string | null;
-}
-
-export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
-  onListenPrahar,
-  activeListeningPrahar,
-}) => {
+export const AshtayamaSection: React.FC = () => {
   const watches = SITE_CONTENT.ashtayama.watches;
   const [clock, setClock] = useState<IstClockSnapshot>(() => getIstClockSnapshot());
   const [selectedIdx, setSelectedIdx] = useState<number>(() => getIstClockSnapshot().watchIdx);
-  const [isStartingAudio, setIsStartingAudio] = useState(false);
+  const [watchDir, setWatchDir] = useState<1 | -1>(1);
 
   useEffect(() => {
     const sync = () => setClock(getIstClockSnapshot());
@@ -73,10 +66,16 @@ export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
 
   const activeWatch = watches[selectedIdx] ?? watches[0];
   const liveWatch = watches[clock.watchIdx] ?? watches[0];
-  const isCurrentlyLive = selectedIdx === clock.watchIdx;
+
+  const selectWatchIdx = (nextIdx: number, explicitDir?: 1 | -1) => {
+    if (nextIdx === selectedIdx) return;
+    setWatchDir(explicitDir ?? (nextIdx > selectedIdx ? 1 : -1));
+    setSelectedIdx(nextIdx);
+  };
 
   const stepWatch = (delta: number) => {
-    setSelectedIdx((prev) => (prev + delta + watches.length) % watches.length);
+    const nextIdx = (selectedIdx + delta + watches.length) % watches.length;
+    selectWatchIdx(nextIdx, delta >= 0 ? 1 : -1);
   };
 
   return (
@@ -120,10 +119,9 @@ export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
                   type="button"
                   title={`${watch.name} · ${watch.timeRange}`}
                   aria-label={`${watch.name} (${watch.timeRange})`}
-                  onClick={() => setSelectedIdx(idx)}
-                  className={`ratio-bar__seg ${isLive ? 'is-live' : ''} ${
-                    isSelected ? 'is-selected' : ''
-                  }`.trim()}
+                  onClick={() => selectWatchIdx(idx)}
+                  className={`ratio-bar__seg ${isLive ? 'is-live' : ''} ${isSelected ? 'is-selected' : ''
+                    }`.trim()}
                   style={{ flexGrow: durationHours }}
                 >
                   {isLive && (
@@ -165,103 +163,77 @@ export const AshtayamaSection: React.FC<AshtayamaSectionProps> = ({
 
         {/* Clean White Museum Folio Card */}
         <article className="watch-folio" aria-live="polite">
-          <div className="watch-folio__media">
-            <ImageSlot slot={activeWatch.image} variant="neutral" />
-          </div>
-
-          <div className="watch-folio__body">
-            <div className="watch-folio__status">
-              <span className="meta-label">{activeWatch.timeRange}</span>
-              {isCurrentlyLive ? (
-                <span className="meta-label">Live IST Watch</span>
-              ) : (
-                <button
-                  type="button"
-                  className="btn-jump-live"
-                  onClick={() => setSelectedIdx(clock.watchIdx)}
-                >
-                  Jump to live ({liveWatch.name})
-                </button>
-              )}
-            </div>
-
-            <div>
-              <p className="watch-folio__hi font-sacred" lang="hi">
-                {activeWatch.hindiName}
-              </p>
-              <h3 className="watch-folio__title">{activeWatch.name} Prahar Seva</h3>
-              <p className="watch-folio__mood">{activeWatch.mood}</p>
-            </div>
-
-            <dl className="watch-folio__kv">
-              <div className="kv-item">
-                <dt className="kv-item__k">Prescribed Raga</dt>
-                <dd className="kv-item__v">{activeWatch.raga}</dd>
-              </div>
-              <div className="kv-item">
-                <dt className="kv-item__k">Featured Reading</dt>
-                <dd className="kv-item__v">{activeWatch.featuredPada}</dd>
-              </div>
-            </dl>
-
-            <div className="watch-folio__actions">
-              <div className="watch-folio__cta-row">
-                <a
-                  href={SITE_CONTENT.brand.pathUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn--solid"
-                >
-                  <span>Read {activeWatch.name} Seva</span>
-                  <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
-                </a>
-
-                {onListenPrahar && (
-                  <button
-                    type="button"
-                    className={`btn btn--outline ${activeListeningPrahar === activeWatch.id ? 'is-listening' : ''}`}
-                    disabled={isStartingAudio}
-                    aria-busy={isStartingAudio}
-                    onClick={async () => {
-                      if (isStartingAudio) return;
-                      setIsStartingAudio(true);
-                      try {
-                        await onListenPrahar(activeWatch.id, activeWatch.raga);
-                      } finally {
-                        setIsStartingAudio(false);
-                      }
-                    }}
-                  >
-                    {isStartingAudio ? (
-                      <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />
-                    ) : (
-                      <Volume2 size={16} strokeWidth={1.9} aria-hidden="true" />
-                    )}
-                    <span>Listen {activeWatch.raga.split('/')[0].trim()}</span>
-                  </button>
-                )}
+          <MotionStage
+            stageKey={activeWatch.id}
+            direction={watchDir}
+            className="watch-folio__stage"
+          >
+            <div className="watch-folio__grid">
+              <div className="watch-folio__media">
+                <ImageSlot slot={activeWatch.image} variant="neutral" />
               </div>
 
-              <div className="plate-arrows" role="group" aria-label="Step prahar watches">
-                <button
-                  type="button"
-                  className="icon-btn"
-                  onClick={() => stepWatch(-1)}
-                  aria-label="Previous prahar watch"
-                >
-                  <ChevronLeft size={16} strokeWidth={1.9} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  onClick={() => stepWatch(1)}
-                  aria-label="Next prahar watch"
-                >
-                  <ChevronRight size={16} strokeWidth={1.9} aria-hidden="true" />
-                </button>
+              <div className="watch-folio__body">
+                <div>
+                  <span className="meta-label">{activeWatch.timeRange}</span>
+                  <p className="watch-folio__hi font-sacred" lang="hi">
+                    {activeWatch.hindiName}
+                  </p>
+                  <h3 className="watch-folio__title">{activeWatch.name} Prahar Seva</h3>
+                  <p className="watch-folio__mood">{activeWatch.mood}</p>
+                </div>
+
+                <dl className="watch-folio__kv">
+                  <div className="kv-item">
+                    <dt className="kv-item__k">Prescribed Raga</dt>
+                    <dd className="kv-item__v">{activeWatch.raga}</dd>
+                  </div>
+                  <div className="kv-item">
+                    <dt className="kv-item__k">Featured Reading</dt>
+                    <dd className="kv-item__v">{activeWatch.featuredPada}</dd>
+                  </div>
+                </dl>
+
+                <div className="watch-folio__actions">
+                  <div className="watch-folio__cta-row">
+                    <a
+                      href={SITE_CONTENT.brand.pathUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--solid"
+                      onPointerDown={triggerM3Ripple}
+                    >
+                      <MotionRoll valueKey={activeWatch.id} direction={watchDir}>
+                        <span>Read {activeWatch.name} Seva</span>
+                      </MotionRoll>
+                      <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+                    </a>
+                  </div>
+
+                  <div className="plate-arrows m3-tool-group" role="group" aria-label="Step prahar watches">
+                    <button
+                      type="button"
+                      className="icon-btn m3-group-btn"
+                      onPointerDown={triggerM3Ripple}
+                      onClick={() => stepWatch(-1)}
+                      aria-label="Previous prahar watch"
+                    >
+                      <ChevronLeft size={17} strokeWidth={1.9} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn m3-group-btn"
+                      onPointerDown={triggerM3Ripple}
+                      onClick={() => stepWatch(1)}
+                      aria-label="Next prahar watch"
+                    >
+                      <ChevronRight size={17} strokeWidth={1.9} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </MotionStage>
         </article>
       </div>
     </section>

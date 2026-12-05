@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { SITE_CONTENT } from '@/data/landingContent';
+import { MotionRoll, triggerM3Ripple } from './MotionPrimitives';
 
 interface ConnectSectionProps {
   subscribedEmail: string | null;
@@ -59,6 +60,7 @@ export const ConnectSection: React.FC<ConnectSectionProps> = ({
               target="_blank"
               rel="noreferrer"
               className="btn btn--paper"
+              onPointerDown={triggerM3Ripple}
             >
               <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
               <span>WhatsApp Channel</span>
@@ -68,6 +70,7 @@ export const ConnectSection: React.FC<ConnectSectionProps> = ({
               target="_blank"
               rel="noreferrer"
               className="btn btn--outline-dark"
+              onPointerDown={triggerM3Ripple}
             >
               <span>Daily Darshan Group</span>
             </a>
@@ -98,9 +101,12 @@ export const ConnectSection: React.FC<ConnectSectionProps> = ({
               disabled={isSending}
               aria-busy={isSending}
               className="btn btn--paper"
+              onPointerDown={triggerM3Ripple}
             >
               {isSending && <span className="btn-spinner btn-spinner--dark" aria-hidden="true" />}
-              <span>{isSending ? 'Joining…' : 'Subscribe'}</span>
+              <MotionRoll valueKey={isSending ? 'sending' : 'idle'} direction={1}>
+                <span>{isSending ? 'Joining…' : 'Subscribe'}</span>
+              </MotionRoll>
               {!isSending && <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />}
             </button>
           </div>

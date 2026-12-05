@@ -14,6 +14,7 @@ export const EcosystemSection: React.FC = () => {
               {SITE_CONTENT.ecosystem.heading}
             </h2>
           </div>
+          <p className="section-lead">{SITE_CONTENT.ecosystem.subtitle}</p>
         </div>
 
         <div className="directory-grid">

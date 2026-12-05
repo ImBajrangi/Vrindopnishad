@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { SITE_CONTENT } from '@/data/landingContent';
+import { triggerM3Ripple } from './MotionPrimitives';
 
 export const SiteHeader: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -62,6 +63,7 @@ export const SiteHeader: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             className="btn btn--solid btn--sm"
+            onPointerDown={triggerM3Ripple}
           >
             <span>Open Path</span>
             <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />

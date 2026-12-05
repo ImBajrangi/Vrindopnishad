@@ -6,7 +6,6 @@ import {
   FooterSection,
   HeroSection,
   KrishnaGallerySection,
-  NaadAudioDock,
   ScriptureExplorerSection,
   SiteHeader,
 } from './components/landing';
@@ -15,11 +14,9 @@ import {
   readLandingCache,
   writeLandingCache,
 } from './lib/landingCache';
-import { useNaadPlayer } from './lib/useNaadPlayer';
 
 export const App: React.FC = () => {
   const [cached, setCached] = useState<CachedLandingState>(() => readLandingCache());
-  const naad = useNaadPlayer();
 
   const handleScopeChange = (activeScope: CachedLandingState['activeScope']) => {
     setCached((prev) => ({ ...prev, activeScope }));
@@ -45,22 +42,15 @@ export const App: React.FC = () => {
       <SiteHeader />
 
       <main id="main-content">
-        <HeroSection
-          onListenPrahar={naad.playPrahar}
-          activeListeningPrahar={naad.dockVisible ? naad.activeTrack.prahar : null}
-        />
+        <HeroSection />
         <EcosystemSection />
         <KrishnaGallerySection />
-        <AshtayamaSection
-          onListenPrahar={naad.playPrahar}
-          activeListeningPrahar={naad.dockVisible ? naad.activeTrack.prahar : null}
-        />
+        <AshtayamaSection />
         <ScriptureExplorerSection
           activeScope={cached.activeScope}
           activeGranthaId={cached.activeGranthaId}
           onChangeScope={handleScopeChange}
           onSelectGrantha={handleGranthaSelect}
-          naad={naad}
         />
         <ConnectSection
           subscribedEmail={cached.subscribedEmail}
@@ -69,7 +59,6 @@ export const App: React.FC = () => {
       </main>
 
       <FooterSection />
-      <NaadAudioDock naad={naad} />
     </div>
   );
 };
