@@ -163,77 +163,86 @@ export const AshtayamaSection: React.FC = () => {
 
         {/* Clean White Museum Folio Card */}
         <article className="watch-folio" aria-live="polite">
-          <MotionStage
-            stageKey={activeWatch.id}
-            direction={watchDir}
-            className="watch-folio__stage"
-          >
-            <div className="watch-folio__grid">
+          <div className="watch-folio__grid">
+            <MotionStage
+              stageKey={activeWatch.id}
+              direction={watchDir}
+              disableHeightMorph
+              className="watch-folio__media-stage"
+            >
               <div className="watch-folio__media">
                 <ImageSlot slot={activeWatch.image} variant="neutral" />
               </div>
+            </MotionStage>
 
-              <div className="watch-folio__body">
-                <div>
-                  <span className="meta-label">{activeWatch.timeRange}</span>
-                  <p className="watch-folio__hi font-sacred" lang="hi">
-                    {activeWatch.hindiName}
-                  </p>
-                  <h3 className="watch-folio__title">{activeWatch.name} Prahar Seva</h3>
-                  <p className="watch-folio__mood">{activeWatch.mood}</p>
+            <div className="watch-folio__body">
+              <MotionStage
+                stageKey={activeWatch.id}
+                direction={watchDir}
+                className="watch-folio__copy-stage"
+              >
+                <div className="watch-folio__copy">
+                  <div>
+                    <span className="meta-label">{activeWatch.timeRange}</span>
+                    <p className="watch-folio__hi font-sacred" lang="hi">
+                      {activeWatch.hindiName}
+                    </p>
+                    <h3 className="watch-folio__title">{activeWatch.name} Prahar Seva</h3>
+                    <p className="watch-folio__mood">{activeWatch.mood}</p>
+                  </div>
+
+                  <dl className="watch-folio__kv">
+                    <div className="kv-item">
+                      <dt className="kv-item__k">Prescribed Raga</dt>
+                      <dd className="kv-item__v">{activeWatch.raga}</dd>
+                    </div>
+                    <div className="kv-item">
+                      <dt className="kv-item__k">Featured Reading</dt>
+                      <dd className="kv-item__v">{activeWatch.featuredPada}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </MotionStage>
+
+              <div className="watch-folio__actions">
+                <div className="watch-folio__cta-row">
+                  <a
+                    href={SITE_CONTENT.brand.pathUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--solid"
+                    onPointerDown={triggerM3Ripple}
+                  >
+                    <MotionRoll valueKey={activeWatch.id} direction={watchDir}>
+                      <span>Read {activeWatch.name} Seva</span>
+                    </MotionRoll>
+                    <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+                  </a>
                 </div>
 
-                <dl className="watch-folio__kv">
-                  <div className="kv-item">
-                    <dt className="kv-item__k">Prescribed Raga</dt>
-                    <dd className="kv-item__v">{activeWatch.raga}</dd>
-                  </div>
-                  <div className="kv-item">
-                    <dt className="kv-item__k">Featured Reading</dt>
-                    <dd className="kv-item__v">{activeWatch.featuredPada}</dd>
-                  </div>
-                </dl>
-
-                <div className="watch-folio__actions">
-                  <div className="watch-folio__cta-row">
-                    <a
-                      href={SITE_CONTENT.brand.pathUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn--solid"
-                      onPointerDown={triggerM3Ripple}
-                    >
-                      <MotionRoll valueKey={activeWatch.id} direction={watchDir}>
-                        <span>Read {activeWatch.name} Seva</span>
-                      </MotionRoll>
-                      <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
-                    </a>
-                  </div>
-
-                  <div className="plate-arrows m3-tool-group" role="group" aria-label="Step prahar watches">
-                    <button
-                      type="button"
-                      className="icon-btn m3-group-btn"
-                      onPointerDown={triggerM3Ripple}
-                      onClick={() => stepWatch(-1)}
-                      aria-label="Previous prahar watch"
-                    >
-                      <ChevronLeft size={17} strokeWidth={1.9} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      className="icon-btn m3-group-btn"
-                      onPointerDown={triggerM3Ripple}
-                      onClick={() => stepWatch(1)}
-                      aria-label="Next prahar watch"
-                    >
-                      <ChevronRight size={17} strokeWidth={1.9} aria-hidden="true" />
-                    </button>
-                  </div>
+                <div className="plate-arrows m3-tool-group" role="group" aria-label="Step prahar watches">
+                  <button
+                    type="button"
+                    className="icon-btn m3-group-btn"
+                    onPointerDown={triggerM3Ripple}
+                    onClick={() => stepWatch(-1)}
+                    aria-label="Previous prahar watch"
+                  >
+                    <ChevronLeft size={17} strokeWidth={1.9} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn m3-group-btn"
+                    onPointerDown={triggerM3Ripple}
+                    onClick={() => stepWatch(1)}
+                    aria-label="Next prahar watch"
+                  >
+                    <ChevronRight size={17} strokeWidth={1.9} aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </div>
-          </MotionStage>
+          </div>
         </article>
       </div>
     </section>

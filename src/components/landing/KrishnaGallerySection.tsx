@@ -186,7 +186,7 @@ export const KrishnaGallerySection: React.FC = () => {
             </div>
 
             <div className="lightbox-canvas">
-              <MotionStage stageKey={activeArt.id} direction={lightboxDir} className="lightbox-stage">
+              <MotionStage stageKey={activeArt.id} direction={lightboxDir} disableHeightMorph className="lightbox-stage">
                 <img src={activeArt.src} alt={activeArt.alt} className="lightbox-img" />
               </MotionStage>
             </div>

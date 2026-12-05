@@ -334,17 +334,30 @@ export const HeroSection: React.FC = () => {
                           <span>{`${slide.verseSource} · ${slide.raga}`}</span>
                         </p>
 
-                        {showTranslation ? (
-                          <p className="hero-stage__translation">{slide.verseTranslation}</p>
-                        ) : (
-                          <blockquote className="hero-stage__verse font-sacred" lang="hi">
+                        <div className="hero-stage__poetry-modes">
+                          <blockquote
+                            className={`hero-stage__verse font-sacred hero-stage__poetry-mode${
+                              !showTranslation ? ' is-shown' : ''
+                            }`}
+                            lang="hi"
+                            aria-hidden={showTranslation}
+                          >
                             {slide.verseLines.map((line) => (
                               <span key={line} className="hero-stage__verse-line">
                                 {line}
                               </span>
                             ))}
                           </blockquote>
-                        )}
+
+                          <p
+                            className={`hero-stage__translation hero-stage__poetry-mode${
+                              showTranslation ? ' is-shown' : ''
+                            }`}
+                            aria-hidden={!showTranslation}
+                          >
+                            {slide.verseTranslation}
+                          </p>
+                        </div>
                       </div>
                     );
                   })}
@@ -354,7 +367,7 @@ export const HeroSection: React.FC = () => {
               <div className="hero-stage__controls">
                 <button
                   type="button"
-                  className={`tool-chip${showTranslation ? ' is-active' : ''}`}
+                  className={`tool-chip hero-stage__toggle${showTranslation ? ' is-active' : ''}`}
                   onPointerDown={triggerM3Ripple}
                   onClick={() => setShowTranslation((prev) => !prev)}
                   aria-pressed={showTranslation}

@@ -195,7 +195,7 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
               <div className="folio-sheet__tools m3-tool-group" role="group" aria-label="Verse reading controls">
                 <button
                   type="button"
-                  className="tool-chip m3-tool-btn"
+                  className="tool-chip m3-tool-btn m3-tool-btn--scale"
                   onPointerDown={triggerM3Ripple}
                   onClick={() => setVerseScale((prev) => (prev === 'md' ? 'lg' : 'md'))}
                   aria-pressed={verseScale === 'lg'}
