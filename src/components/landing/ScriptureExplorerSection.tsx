@@ -207,7 +207,7 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
                 </button>
                 <button
                   type="button"
-                  className={`tool-chip m3-tool-btn${copiedId === activeEntry.id ? ' is-copied' : ''}`}
+                  className={`tool-chip m3-tool-btn m3-tool-btn--copy${copiedId === activeEntry.id ? ' is-copied' : ''}`}
                   onPointerDown={triggerM3Ripple}
                   onClick={() => handleCopyVerse(activeEntry)}
                 >
@@ -256,9 +256,7 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
                 className="btn btn--solid"
                 onPointerDown={triggerM3Ripple}
               >
-                <MotionRoll valueKey={activeEntry.id} direction={entryDir}>
-                  <span>Open Full {activeEntry.title} on Path</span>
-                </MotionRoll>
+                <span>Read Complete Work on Path</span>
                 <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </a>
             </div>

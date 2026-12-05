@@ -14,3 +14,4 @@ Scriptural Serialization & Canonical Completeness Rule:
 - Whenever ingesting, updating, or rendering any serial-wise scripture, padavali, or stotra (`1..N`), always verify strict serial completeness against authoritative original texts (`/Users/sakhi/code/RadhaKeliKunj` and/or verified canonical web sources) before publishing: ensure zero skipped stanza/pada numbers, zero truncated blog-chopped lines, and zero out-of-order or misattributed entries; if anything is missing locally, consult the user or search the web thoroughly, integrate the complete verified sequence into the platform, add/run automated sequence validation, and re-verify the full build and UI.
 
 
+Consider adding a rule requiring every UI state toggle or segmented pill test to assert siblingDelta === 0px and inner border-radius non-clamping (never mix 9999px with small corner pixel values on the same edge) so subtle alignment drift is caught automatically before previewing.

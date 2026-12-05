@@ -60,13 +60,13 @@ export const KrishnaGallerySection: React.FC = () => {
           <div className="gallery-actions">
             <button
               type="button"
-              className="btn btn--outline btn--sm"
+              className="btn btn--outline btn--sm gallery-toggle-btn"
               onPointerDown={triggerM3Ripple}
               onClick={() => setShowAll((prev) => !prev)}
             >
               <MotionRoll valueKey={showAll ? 'all' : 'salon'} direction={showAll ? 1 : -1}>
                 <span>
-                  {showAll ? 'Show Salon Highlights (5)' : `View All ${KRISHNA_GALLERY.length} Plates`}
+                  {showAll ? 'Show Highlights' : `View All ${KRISHNA_GALLERY.length} Plates`}
                 </span>
               </MotionRoll>
             </button>

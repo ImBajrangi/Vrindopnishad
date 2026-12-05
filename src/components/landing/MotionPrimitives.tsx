@@ -8,7 +8,7 @@ function isReducedMotion(): boolean {
 }
 
 /**
- * Triggers a Material 3 radial press ripple on interactive buttons and surface tiles.
+ * Triggers a light, feather-soft press wash on touch/pointer down without dark spotlight clutter.
  */
 export function triggerM3Ripple(event: React.PointerEvent<HTMLElement>): void {
   if (typeof window === 'undefined' || isReducedMotion()) return;
@@ -41,7 +41,7 @@ interface MotionRollProps {
 }
 
 /**
- * Material 3 vertical directional roll with liquid WAAPI width morphing for inline label swaps.
+ * Serene directional crossfade & micro-settle for button/chip labels without horizontal clipping.
  */
 export const MotionRoll: React.FC<MotionRollProps> = ({
   valueKey,
@@ -53,20 +53,12 @@ export const MotionRoll: React.FC<MotionRollProps> = ({
   const [leaving, setLeaving] = useState<SnapshotLayer | null>(null);
   const [animating, setAnimating] = useState(false);
 
-  const hostRef = useRef<HTMLSpanElement | null>(null);
-  const widthAnimRef = useRef<Animation | null>(null);
-  const lastWidthRef = useRef<number | null>(null);
   const prevRef = useRef<SnapshotLayer>({ key: keyStr, node: children });
   const timerRef = useRef<number | null>(null);
 
   useLayoutEffect(() => {
-    const host = hostRef.current;
-
     if (prevRef.current.key === keyStr) {
       prevRef.current.node = children;
-      if (host && !widthAnimRef.current) {
-        lastWidthRef.current = host.getBoundingClientRect().width;
-      }
       return;
     }
 
@@ -75,21 +67,8 @@ export const MotionRoll: React.FC<MotionRollProps> = ({
       timerRef.current = null;
     }
 
-    const fromWidth =
-      widthAnimRef.current && host
-        ? host.getBoundingClientRect().width
-        : (lastWidthRef.current ?? (host ? host.getBoundingClientRect().width : 0));
-
-    if (widthAnimRef.current) {
-      widthAnimRef.current.cancel();
-      widthAnimRef.current = null;
-    }
-
-    const targetWidth = host ? host.getBoundingClientRect().width : 0;
-
     if (isReducedMotion()) {
       prevRef.current = { key: keyStr, node: children };
-      lastWidthRef.current = targetWidth;
       setLeaving(null);
       setAnimating(false);
       return;
@@ -98,37 +77,12 @@ export const MotionRoll: React.FC<MotionRollProps> = ({
     setLeaving({ key: prevRef.current.key, node: prevRef.current.node });
     setAnimating(true);
     prevRef.current = { key: keyStr, node: children };
-    lastWidthRef.current = targetWidth;
-
-    if (
-      host &&
-      typeof host.animate === 'function' &&
-      fromWidth > 0 &&
-      targetWidth > 0 &&
-      Math.abs(fromWidth - targetWidth) > 0.75
-    ) {
-      const anim = host.animate(
-        [{ width: `${fromWidth}px` }, { width: `${targetWidth}px` }],
-        {
-          duration: 300,
-          easing: 'cubic-bezier(0.2, 0, 0, 1)',
-        },
-      );
-      widthAnimRef.current = anim;
-      const clearAnim = () => {
-        if (widthAnimRef.current === anim) {
-          widthAnimRef.current = null;
-        }
-      };
-      anim.addEventListener('finish', clearAnim, { once: true });
-      anim.addEventListener('cancel', clearAnim, { once: true });
-    }
 
     timerRef.current = window.setTimeout(() => {
       setLeaving(null);
       setAnimating(false);
       timerRef.current = null;
-    }, 290);
+    }, 250);
   }, [keyStr, children]);
 
   useEffect(() => {
@@ -136,17 +90,13 @@ export const MotionRoll: React.FC<MotionRollProps> = ({
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
-      if (widthAnimRef.current) {
-        widthAnimRef.current.cancel();
-        widthAnimRef.current = null;
-      }
     };
   }, []);
 
   const dirVar = { '--m3-dir': direction } as React.CSSProperties;
 
   return (
-    <span ref={hostRef} className={`m3-roll ${className}`.trim()} style={dirVar}>
+    <span className={`m3-roll ${className}`.trim()} style={dirVar}>
       {leaving && (
         <span key={`out-${leaving.key}`} className="m3-roll__layer m3-roll__layer--out" aria-hidden="true">
           {leaving.node}
