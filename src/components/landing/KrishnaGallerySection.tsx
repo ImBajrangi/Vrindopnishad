@@ -138,6 +138,7 @@ export const KrishnaGallerySection: React.FC = () => {
                         fit: art.fit,
                       }}
                       variant="neutral"
+                      eager={false}
                     />
                   </div>
                   <div className="sheet-item__meta">

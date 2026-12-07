@@ -85,6 +85,14 @@ export const KRISHNA_GALLERY: KrishnaArtwork[] = [
     objectPosition: 'center 25%',
   },
   {
+    id: 'l-govardhan',
+    title: 'Giriraj Govardhan Leela',
+    hindiTitle: 'गिरिराज गोवर्धन लीला',
+    src: '/images/leela/govardhan-storm.webp',
+    alt: 'Shri Krishna effortlessly lifting Govardhan Hill to shelter Braj villagers — Vrindopnishad',
+    objectPosition: 'center 30%',
+  },
+  {
     id: 'k-05',
     title: 'Divya Prism Bansuri',
     hindiTitle: 'दिव्य वंशी आभा',
@@ -93,12 +101,52 @@ export const KRISHNA_GALLERY: KrishnaArtwork[] = [
     objectPosition: 'center 22%',
   },
   {
+    id: 'l-monsoon',
+    title: 'Savan Varsha Anand',
+    hindiTitle: 'सावन वर्षा आनंद',
+    src: '/images/leela/monsoon-joy.webp',
+    alt: 'Bal Krishna joyfully welcoming golden monsoon raindrops in Vrindavan — Vrindopnishad',
+    objectPosition: 'center 24%',
+  },
+  {
     id: 'k-09',
     title: 'Venu Naad Ras',
     hindiTitle: 'वेणु नाद रस',
     src: '/images/krishna/krishna-09.webp',
     alt: 'Shri Krishna playing bansuri flute with swirling lotus ribbons — Vrindopnishad',
     objectPosition: 'center 22%',
+  },
+  {
+    id: 'l-sunset',
+    title: 'Sandhya Swarna Bansuri',
+    hindiTitle: 'संध्या स्वर्ण वंशी',
+    src: '/images/leela/golden-sunset.webp',
+    alt: 'Shri Krishna beneath the golden Vrindavan sunset — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'l-raindrop',
+    title: 'Bindu Vismaya Leela',
+    hindiTitle: 'बिन्दु विस्मय लीला',
+    src: '/images/leela/enchanted-raindrop.webp',
+    alt: 'Little Krishna gazing in wonder at a sunlit leaf raindrop — Vrindopnishad',
+    objectPosition: 'center 22%',
+  },
+  {
+    id: 'l-honeybee',
+    title: 'Madhukar Keli',
+    hindiTitle: 'मधुकर केलि',
+    src: '/images/leela/honeybee-play.webp',
+    alt: 'Playful Bal Krishna watching a buzzing honeybee amidst golden flowers — Vrindopnishad',
+    objectPosition: 'center 25%',
+  },
+  {
+    id: 'l-matki',
+    title: 'Makhan Matki Jhanki',
+    hindiTitle: 'माखन मटकी झाँकी',
+    src: '/images/leela/peeking-butter-pot.webp',
+    alt: 'Mischievous Bal Krishna peeking joyfully from behind an earthen butter pot — Vrindopnishad',
+    objectPosition: 'center 24%',
   },
   {
     id: 'k-12',
@@ -297,9 +345,9 @@ export const SITE_CONTENT = {
         verseSource: 'Shrimad Bhagavatam · 1.1.1',
         ctaUrl: 'https://path.vrindopnishad.in/',
         image: {
-          src: '/images/krishna/krishna-05.webp',
-          alt: KRISHNA_GALLERY[1].alt,
-          objectPosition: 'center 22%',
+          src: '/images/leela/flute-at-sunrise.webp',
+          alt: 'Shri Krishna playing the morning bansuri over Vrindavan rivers at golden sunrise',
+          objectPosition: 'center 32%',
         },
       },
     ] as HeroSlide[],
@@ -320,7 +368,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Vibhas / Lalit',
         featuredPada: 'Shri Mangala Ashtakam & Brahma Muhurta Jagan',
         mood: 'Quiet dawn awakening at Vrindavan nikunj as oil lamps illuminate the sanctum.',
-        image: { src: '/images/krishna/krishna-04.webp', alt: 'Dawn sunrise Bal Krishna', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/tender-diya.webp',
+          alt: 'Little Krishna gently cradling a glowing brass diya at Mangala dawn',
+          objectPosition: 'center 25%',
+        },
       },
       {
         id: 'shringar',
@@ -333,10 +385,9 @@ export const SITE_CONTENT = {
         featuredPada: 'Hit Chaurasi — "Joee-Joee Pyaro Kare"',
         mood: 'Fresh jasmine garlands, golden crown adornment, and morning peacock darshan.',
         image: {
-          src: '/images/krishna/krishna-12.webp',
-          alt: 'Crowned Bal Krishna with flute and peacock',
-          objectPosition: 'center center',
-          fit: 'contain',
+          src: '/images/leela/shy-lotus-dawn.webp',
+          alt: 'Bal Krishna adorned amidst fresh dawn pink lotuses during Shringar seva',
+          objectPosition: 'center 24%',
         },
       },
       {
@@ -349,7 +400,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Devgandhar',
         featuredPada: 'Sur Sagar — Venugeet & Govardhan Leela',
         mood: 'Playful departure with Sakhas into sun-warmed green Braj meadows.',
-        image: { src: '/images/krishna/krishna-14.webp', alt: 'Sunlit meadow Bal Krishna', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/calf-embrace.webp',
+          alt: 'Bal Krishna fondly embracing a gentle white Braj calf in morning light',
+          objectPosition: 'center 24%',
+        },
       },
       {
         id: 'rajbhog',
@@ -361,7 +416,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Sarang',
         featuredPada: 'Radha Sudha Nidhi — "Yasyah Kadapi"',
         mood: 'Midday royal flute offering amidst golden yellow silk and cool kunja breezes.',
-        image: { src: '/images/krishna/krishna-09.webp', alt: 'Flute playing Shri Krishna', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/makhan-handi.webp',
+          alt: 'Joyful Krishna reaching the golden-hour makhan handi with Sakhas',
+          objectPosition: 'center 26%',
+        },
       },
       {
         id: 'utthapan',
@@ -373,7 +432,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Dhanashri / Bhimpalasi',
         featuredPada: 'Kelimal — Madhyanha-Uttara Vani',
         mood: 'Joyful afternoon awakening surrounded by fanning peacock feathers and radiant energy.',
-        image: { src: '/images/krishna/krishna-13.webp', alt: 'Joyful leaping Bal Krishna with peacock feathers', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/carved-door-peek.webp',
+          alt: 'Mischievous Bal Krishna peeking playfully past a carved afternoon courtyard door',
+          objectPosition: 'center 24%',
+        },
       },
       {
         id: 'bhog',
@@ -385,7 +448,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Gauri',
         featuredPada: 'Nitya Yamunashtakam & Braj Swadhyaya',
         mood: 'Late-afternoon flower-adorned seating for fruits, makhan-mishri, and quiet kirtan.',
-        image: { src: '/images/krishna/krishna-06.webp', alt: 'Flower-seated smiling Bal Krishna', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/butter-mischief.webp',
+          alt: 'Joyful Bal Krishna sharing fresh makhan mischief with Sakhas in Vrindavan',
+          objectPosition: 'center 25%',
+        },
       },
       {
         id: 'sandhya',
@@ -397,7 +464,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Yaman Kalyan',
         featuredPada: 'Chaurasi Pad — Sandhya Aarti Kirtan',
         mood: 'Twilight stardust glow echoed by conch shells, bells, and evening lamps.',
-        image: { src: '/images/krishna/krishna-05.webp', alt: 'Iridescent twilight Kishor Krishna', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/firefly-glow.webp',
+          alt: 'Bal Krishna cupping glowing twilight fireflies by dusk waters in Vrindavan',
+          objectPosition: 'center 28%',
+        },
       },
       {
         id: 'shayana',
@@ -409,7 +480,11 @@ export const SITE_CONTENT = {
         raga: 'Raga Bageshri / Bihag',
         featuredPada: 'Byahlo & Podhane Padavali (Shayana Kirtan)',
         mood: 'Quiet indoor bedside lamp glow and soft curtains as Vrindavan rests for the night.',
-        image: { src: '/images/krishna/krishna-02.webp', alt: 'Cozy night lamp Bal Krishna by window', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/moonlit-reflection.webp',
+          alt: 'Serene Bal Krishna gazing at the tranquil full moon reflection at Shayana night',
+          objectPosition: 'center 28%',
+        },
       },
     ] as AshtayamaWatch[],
   },
@@ -432,7 +507,11 @@ export const SITE_CONTENT = {
         purport:
           'Whatever brings joy to my Beloved becomes my sole delight; in mutual selfless love, two hearts move in complete sacred harmony.',
         pathUrl: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-09.webp', alt: KRISHNA_GALLERY[2].alt, objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/sparrow-sunrise.webp',
+          alt: 'Bal Krishna playing bansuri alongside a perched morning sparrow at sunrise',
+          objectPosition: 'center 22%',
+        },
       },
       {
         id: 'radha-sudha-nidhi',
@@ -447,7 +526,11 @@ export const SITE_CONTENT = {
         purport:
           'Even the slightest breeze lifting the hem of Shri Radhika’s garment fulfills the deepest longing of the liberated heart.',
         pathUrl: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-05.webp', alt: KRISHNA_GALLERY[1].alt, objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/cosmic-dewdrop.webp',
+          alt: 'Little Krishna gazing in cosmic wonder at a prism dewdrop',
+          objectPosition: 'center 24%',
+        },
       },
       {
         id: 'kelimal',
@@ -462,7 +545,11 @@ export const SITE_CONTENT = {
         purport:
           'O Sakhi, behold the effortless eternal union—luminous golden radiance paired with deep raincloud sapphire like lightning within a cloud.',
         pathUrl: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-12.webp', alt: KRISHNA_GALLERY[3].alt, objectPosition: 'center center', fit: 'contain' },
+        image: {
+          src: '/images/leela/lotus-pond.webp',
+          alt: 'Serene Bal Krishna amidst blooming lotus leaves at nikunj waters',
+          objectPosition: 'center 28%',
+        },
       },
       {
         id: 'shrimad-bhagavatam',
@@ -477,7 +564,11 @@ export const SITE_CONTENT = {
         purport:
           'We meditate upon that Supreme Absolute Truth from whom the creation, sustenance, and dissolution of the cosmos eternally proceed.',
         pathUrl: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-03.webp', alt: KRISHNA_GALLERY[10].alt, objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/peacock-feather-wonder.webp',
+          alt: 'Bal Krishna reaching joyfully toward a floating iridescent peacock feather',
+          objectPosition: 'center 22%',
+        },
       },
       {
         id: 'valmiki-ramayana',
@@ -492,7 +583,11 @@ export const SITE_CONTENT = {
         purport:
           'Devoted to austerity and sacred scriptural study, Sage Valmiki inquired of Narada, the foremost among the wise, regarding the ideal embodied dharma.',
         pathUrl: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-06.webp', alt: KRISHNA_GALLERY[7].alt, objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/young-rama-sunrise.webp',
+          alt: 'Young Shri Rama holding the golden bow at Ayodhya palace sunrise',
+          objectPosition: 'center 22%',
+        },
       },
       {
         id: 'nitya-stotra',
@@ -507,7 +602,11 @@ export const SITE_CONTENT = {
         purport:
           'With musk tilak adorning His forehead, the Kaustubha gem shining upon His chest, a pearl at His nose, and the flute held lovingly in His hands—we bow to Balagopal.',
         pathUrl: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-02.webp', alt: KRISHNA_GALLERY[9].alt, objectPosition: 'center 25%' },
+        image: {
+          src: '/images/leela/sunlit-petals.webp',
+          alt: 'Joyful Bal Krishna reaching gently through sunlit morning lotus petals',
+          objectPosition: 'center 22%',
+        },
       },
     ] as GranthaEntry[],
   },
@@ -526,7 +625,11 @@ export const SITE_CONTENT = {
         badge: 'Flagship',
         description: '47,914+ Braj padas, Mahagranths & live IST Ashtayama.',
         href: 'https://path.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-08.webp', alt: 'Vrindopnishad Path Sanctuary', objectPosition: 'center 25%' },
+        image: {
+          src: '/images/leela/glowing-conch.webp',
+          alt: 'Serene Shri Krishna with glowing Panchajanya conch for Vrindopnishad Path',
+          objectPosition: 'center 25%',
+        },
       },
       {
         id: 'vrinda-tours',
@@ -536,7 +639,11 @@ export const SITE_CONTENT = {
         domain: 'to.vrindopnishad.in',
         description: '84 Kos Braj Parikrama tours, temple darshan & stays.',
         href: 'https://to.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-14.webp', alt: 'Vrinda Tours Braj Yatra', objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/river-sunrise.webp',
+          alt: 'Krishna playing morning flute beside serene Yamuna bends for Vrinda Tours',
+          objectPosition: 'center 62%',
+        },
       },
       {
         id: 'chitra-vrinda',
@@ -546,7 +653,11 @@ export const SITE_CONTENT = {
         domain: 'pic.vrindopnishad.in',
         description: 'Shri Krishna artworks, temple jhanki & curated galleries.',
         href: 'https://pic.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-05.webp', alt: 'Chitra Vrinda Gallery', objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/holi-celebration.webp',
+          alt: 'Joyful Braj Holi gulal celebration for Chitra Vrinda Art Archive',
+          objectPosition: 'center 22%',
+        },
       },
       {
         id: 'bhav',
@@ -556,7 +667,11 @@ export const SITE_CONTENT = {
         domain: 'bhav.vrindopnishad.in',
         description: 'Daily meditative Rasik quotes & festival notes.',
         href: 'https://bhav.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-04.webp', alt: 'Bhav Sanctuary', objectPosition: 'center 25%' },
+        image: {
+          src: '/images/leela/heartfelt-sunrise.webp',
+          alt: 'Bal Krishna smiling warmly behind frosted sunrise glass for Bhav Sanctuary',
+          objectPosition: 'center 30%',
+        },
       },
       {
         id: 'foody-vrinda',
@@ -566,7 +681,11 @@ export const SITE_CONTENT = {
         domain: 'eat.vrindopnishad.in',
         description: 'Pure satvik Braj meals & prasadam delivery.',
         href: 'https://eat.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-11.webp', alt: 'Foody Vrinda mobile ordering', objectPosition: 'center center' },
+        image: {
+          src: '/images/leela/golden-laddu.webp',
+          alt: 'Mischievous Bal Krishna holding golden festive laddu for Foody Vrinda',
+          objectPosition: 'center 24%',
+        },
       },
       {
         id: 'skill-tadka',
@@ -576,7 +695,11 @@ export const SITE_CONTENT = {
         domain: 'edu.vrindopnishad.in',
         description: 'Sanskrit & modern creative skill courses.',
         href: 'https://edu.vrindopnishad.in/',
-        image: { src: '/images/krishna/krishna-03.webp', alt: 'skillTadka Education', objectPosition: 'center 22%' },
+        image: {
+          src: '/images/leela/butterfly-moment.webp',
+          alt: 'Curious Bal Krishna admiring a sunlit butterfly for skillTadka Learning Studio',
+          objectPosition: 'center 24%',
+        },
       },
     ] as EcosystemProject[],
   },

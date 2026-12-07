@@ -47,7 +47,7 @@ export const ImageSlot: React.FC<ImageSlotProps> = ({
             objectFit: slot.fit ?? 'cover',
           }}
           loading={eager ? 'eager' : 'lazy'}
-          decoding="sync"
+          decoding={eager ? 'sync' : 'async'}
         />
       ) : (
         !hideLabel && (
