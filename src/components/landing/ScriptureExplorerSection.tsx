@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Check, ChevronRight, Copy, Search } from 'lucide-react';
 import { type GranthaEntry, SITE_CONTENT } from '@/data/landingContent';
 import type { CachedLandingState } from '@/lib/landingCache';
@@ -50,6 +50,14 @@ export const ScriptureExplorerSection: React.FC<ScriptureExplorerSectionProps> =
       setCopiedId((prev) => (prev === entry.id ? null : prev));
     }, 2200);
   };
+
+  useEffect(() => {
+    SITE_CONTENT.granthas.entries.forEach((entry) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = entry.image.src;
+    });
+  }, []);
 
   const filteredEntries = useMemo(() => {
     const q = query.trim().toLowerCase();

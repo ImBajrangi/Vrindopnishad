@@ -19,6 +19,14 @@ export const AshtayamaSection: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    watches.forEach((w) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = w.image.src;
+    });
+  }, [watches]);
+
+  useEffect(() => {
     const onSelectWatch = (event: Event) => {
       const watchId = (event as CustomEvent<string>).detail;
       const idx = watches.findIndex((w) => w.id === watchId);
@@ -115,7 +123,7 @@ export const AshtayamaSection: React.FC = () => {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setSelectedIdx(idx)}
+                onClick={() => selectWatchIdx(idx)}
                 className={`timetable-tab ${isSelected ? 'is-active' : ''}`}
               >
                 <span className="timetable-tab__top">

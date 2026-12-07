@@ -193,7 +193,7 @@ export const MotionStage: React.FC<MotionStageProps> = ({
         setLeaving(null);
         setAnimating(false);
         timerRef.current = null;
-      }, 370);
+      }, 440);
     }
 
     prevMorphRef.current = morphStr;
@@ -211,8 +211,8 @@ export const MotionStage: React.FC<MotionStageProps> = ({
       const anim = host.animate(
         [{ height: `${fromHeight}px` }, { height: `${targetHeight}px` }],
         {
-          duration: stageChanged ? 360 : 280,
-          easing: 'cubic-bezier(0.2, 0, 0, 1)',
+          duration: stageChanged ? 420 : 280,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         },
       );
       heightAnimRef.current = anim;
