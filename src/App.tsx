@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AshtayamaSection,
   ConnectSection,
@@ -17,6 +17,17 @@ import {
 
 export const App: React.FC = () => {
   const [cached, setCached] = useState<CachedLandingState>(() => readLandingCache());
+
+  useEffect(() => {
+    const onSelectGrantha = (event: Event) => {
+      const granthaId = (event as CustomEvent<string>).detail;
+      if (!granthaId) return;
+      setCached((prev) => ({ ...prev, activeScope: 'all', activeGranthaId: granthaId }));
+      writeLandingCache({ activeScope: 'all', activeGranthaId: granthaId });
+    };
+    window.addEventListener('vrinda:select-grantha', onSelectGrantha);
+    return () => window.removeEventListener('vrinda:select-grantha', onSelectGrantha);
+  }, []);
 
   const handleScopeChange = (activeScope: CachedLandingState['activeScope']) => {
     setCached((prev) => ({ ...prev, activeScope }));
