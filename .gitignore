@@ -5,3 +5,5 @@ dist/*
 .originkit/
 .env.local
 .wrangler/
+.vercel
+.env*

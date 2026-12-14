@@ -742,6 +742,7 @@ export const SITE_CONTENT = {
           { label: 'Pinterest', href: 'https://www.pinterest.com/vrindopnishad/', external: true },
           { label: 'WhatsApp Channel', href: 'https://whatsapp.com/channel/0029Vb6UR3Z9mrGcDXbHzA1Q', external: true },
           { label: 'Daily Darshan Group', href: 'https://chat.whatsapp.com/LUMjP73wwyY9C1DNYeyoGu', external: true },
+          { label: 'connect@vrindopnishad.in', href: 'mailto:connect@vrindopnishad.in', external: false },
         ],
       },
     ] as FooterColumn[],

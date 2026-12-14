@@ -91,7 +91,7 @@ export const ConnectSection: React.FC<ConnectSectionProps> = ({
                 setEmail(e.target.value);
                 if (error) setError(null);
               }}
-              placeholder="you@example.com"
+              placeholder="connect@vrindopnishad.in"
               autoComplete="email"
               aria-invalid={Boolean(error)}
               className="dispatch-input"

@@ -143,7 +143,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       profile = {
         id: 'usr_g_' + Date.now(),
         name: 'Vedic Seeker (Google)',
-        email: 'seeker@vrindopnishad.in',
+        email: 'connect@vrindopnishad.in',
         signedInAt: new Date().toISOString(),
         provider: 'google',
         avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250',
@@ -152,7 +152,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       profile = {
         id: 'usr_a_' + Date.now(),
         name: 'Vedic Devotee (Apple)',
-        email: 'devotee@apple.vrindopnishad.in',
+        email: 'connect@vrindopnishad.in',
         signedInAt: new Date().toISOString(),
         provider: 'apple',
         avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=250',
@@ -161,7 +161,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       profile = {
         id: 'usr_guest_' + Date.now(),
         name: 'Guest Pilgrimage Seeker',
-        email: 'guest@vrindopnishad.in',
+        email: 'connect@vrindopnishad.in',
         signedInAt: new Date().toISOString(),
         provider: 'guest',
         avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=250',

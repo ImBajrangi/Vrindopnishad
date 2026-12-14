@@ -206,7 +206,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackToHome, lang = 'englis
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@example.com"
+                      placeholder="connect@vrindopnishad.in"
                       className="input-control"
                       required
                       autoFocus
